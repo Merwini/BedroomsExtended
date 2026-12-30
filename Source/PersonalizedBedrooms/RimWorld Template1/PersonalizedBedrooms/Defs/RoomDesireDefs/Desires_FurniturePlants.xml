@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	
+	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFurnitureComboBase">
+		<defName>npb_plantpot_tierone</defName>
+		<label>one plant pot</label>
+		<description>I want my own houseplant, doesn't matter what kind.</description>
+		<desireTier>1</desireTier>
+		<thingRequirements>
+			<li>
+				<satisfyingThings>
+					<li>PlantPot</li>
+				</satisfyingThings>
+				<quantityNeeded>1</quantityNeeded>
+			</li>
+		</thingRequirements>
+	</nuff.PersonalizedBedrooms.RoomDesireDef>
+
+	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFurnitureComboBase">
+		<defName>npb_plantpot_tiertwo</defName>
+		<label>two plant pots</label>
+		<description>I want two houseplants.</description>
+		<desireTier>2</desireTier>
+		<thingRequirements>
+			<li>
+				<satisfyingThings>
+					<li>PlantPot</li>
+				</satisfyingThings>
+				<quantityNeeded>2</quantityNeeded>
+			</li>
+		</thingRequirements>
+	</nuff.PersonalizedBedrooms.RoomDesireDef>
+
+	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFurnitureComboBase">
+		<defName>npb_plantpot_tierthree</defName>
+		<label>four plant pots</label>
+		<description>I want four houseplants.</description>
+		<desireTier>3</desireTier>
+		<thingRequirements>
+			<li>
+				<satisfyingThings>
+					<li>PlantPot</li>
+				</satisfyingThings>
+				<quantityNeeded>4</quantityNeeded>
+			</li>
+		</thingRequirements>
+	</nuff.PersonalizedBedrooms.RoomDesireDef>
+
+	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFurnitureComboBase">
+		<defName>npb_plantpot_tierfour</defName>
+		<label>six plant pots</label>
+		<description>I want six houseplants.</description>
+		<desireTier>4</desireTier>
+		<thingRequirements>
+			<li>
+				<satisfyingThings>
+					<li>PlantPot</li>
+				</satisfyingThings>
+				<quantityNeeded>6</quantityNeeded>
+			</li>
+		</thingRequirements>
+	</nuff.PersonalizedBedrooms.RoomDesireDef>
+
+	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFurnitureComboBase">
+		<defName>npb_plantpot_tierfive</defName>
+		<label>eight plant pots</label>
+		<description>I want eight houseplants.</description>
+		<desireTier>5</desireTier>
+		<thingRequirements>
+			<li>
+				<satisfyingThings>
+					<li>PlantPot</li>
+				</satisfyingThings>
+				<quantityNeeded>8</quantityNeeded>
+			</li>
+		</thingRequirements>
+	</nuff.PersonalizedBedrooms.RoomDesireDef>
+</Defs>

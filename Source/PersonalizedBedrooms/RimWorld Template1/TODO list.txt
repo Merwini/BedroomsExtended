@@ -10,6 +10,7 @@ Custom traits and/or genes
 	fewer desire options per tier
 	more desire options per tier
 Make a Debug tool to regenerate a pawn's desires
+Seasonal decorations
 
 Display cases, with custom float menu option for objects to place in a targeted display case?
 	maybe not worth it
