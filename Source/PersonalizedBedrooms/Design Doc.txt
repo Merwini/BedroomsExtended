@@ -1,0 +1,32 @@
+Overview:
+Personalized Bedrooms changes the way pawns get mood bonus / thoughts about their bedroom. Instead of the thought SleptInBedroom being based on a general impressiveness score, each colonist pawn will generate specific desires for how they want their bedroom designed.
+
+Applicable pawns will generate a set of Room Desires when they become applicable (recruited, enslaved, etc.).
+    - Toggle in mod settings for whether slaves generate Room Desires, off by default.
+    - Toggle in mod settings for whether temporary pawns generate Room Desires, off by default.
+    - Setting in mod settings for at what age a baby generates Room Desires.
+    - Pawns sleeping in a barracks will use normal logic. Might make this a toggle later.
+
+Harmony patch on Toils_LayDown.ApplyBedThoughts() will detour logic when an applicable pawn sleeps in a Bedroom. Instead of RoomStatDefOf.Impressiveness.GetScoreStageIndex(bed.GetRoom().GetStat(RoomStatDefOf.Impressiveness)), will use a helper method to check how many room desires are met.
+
+Room Desires are a list of conditions that the pawn wants met for their room.
+    - Can be any condition that can be evaluated as true or false
+    - Examples include:
+        - Room size is at least X cells
+        - Room contains at least 1 of (tube tv, widescreen tv, megascreen tv) and 2 of (dining chair, comfy chair)
+        - Room floor is all carpet
+        - All furniture in room that can be stuffable with metal, is metal
+    - Desires are grouped into tiers
+        - Pawns will generate multiple desires of each tier
+        - Higher tier desires will generally be more difficult to meet
+            - Higher tier desires may be an upgrade from a lower tier one; for example a low tier desire may be all metallic furniture, while a higher one might be all silver furniture
+        - The pawn's bedroom must meet a given number of desires for a tier before the next tier is unlocked
+        - The pawn's mood bonus / thought level will be based on the highest tier unlocked and met
+Room Desires are defined by a RoomDesireDef. RoomDesireDefs are subclassed with additional fields relevant to their worker
+    defName - self explanatory
+    label - self explanatory
+    description - shown in tooltip
+    workerClass - code responsible for checking if the desire is met
+    tier - explained above
+    upgradesFrom - (optional) another RoomDesireDef that this is an upgrade / higher tier version of
+    incompatibleWith - (optional) a list of RoomDesireDef classes that this one cannot generate alongside, unless one upgradesFrom the other. For example, can't generate one requiring wood floors, and one requiring carpet. But can do one for carpet and one for fine carpet since fine carpet upgradesFrom carpet

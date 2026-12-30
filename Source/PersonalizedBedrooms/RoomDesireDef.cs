@@ -19,14 +19,14 @@ namespace nuff.PersonalizedBedrooms
         //inherits description from Def
 
         public Type workerClass;
+        
+        public int tier;
 
         public List<RoomDesireDef> upgradesFrom;
 
         public List<RoomDesireDef> incompatibleWith = new List<RoomDesireDef>();
 
         public List<ThingRequirement> thingRequirements;
-
-        public List<ThingDef> satisfyingThings;
 
         //changed to strings, so that TerrainTemplateDefs can be included as well. Will be parsed into Defs when the Desire is instantiated
         public List<string> satisfyingTerrains;
@@ -40,8 +40,6 @@ namespace nuff.PersonalizedBedrooms
         public List<GeneDef> associatedGenes;
 
         public List<RoyalTitleDef> associatedTitles;
-
-        public int desireTier;
 
         public RoomDesire registeredDesire;
 
