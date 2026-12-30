@@ -8,7 +8,7 @@
 		<defName>npb_beautymax_tierone</defName>
 		<label>something with beauty 50+</label>
 		<description>I want something in my room with a beauty score of at least 50.</description>
-		<desireTier>1</desireTier>
+		<tier>1</tier>
 		<minimumQuantity>50</minimumQuantity>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
@@ -16,7 +16,7 @@
 		<defName>npb_beautymax_tiertwo</defName>
 		<label>something with beauty 100+</label>
 		<description>I want something in my room with a beauty score of at least 100.</description>
-		<desireTier>2</desireTier>
+		<tier>2</tier>
 		<minimumQuantity>100</minimumQuantity>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
@@ -24,7 +24,7 @@
 		<defName>npb_beautymax_tierthree</defName>
 		<label>something with beauty score 600+</label>
 		<description>I want something in my room with a beauty score of at least 600.</description>
-		<desireTier>3</desireTier>
+		<tier>3</tier>
 		<minimumQuantity>600</minimumQuantity>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
@@ -32,7 +32,7 @@
 		<defName>npb_beautymax_tierfour</defName>
 		<label>something with beauty score 1600+</label>
 		<description>I want something in my room with a beauty score of at least 1600.</description>
-		<desireTier>4</desireTier>
+		<tier>4</tier>
 		<minimumQuantity>1600</minimumQuantity>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
@@ -40,7 +40,7 @@
 		<defName>npb_beautymax_tierfive</defName>
 		<label>something with beauty score 3000+</label>
 		<description>I want something in my room with a beauty score of at least 3000.</description>
-		<desireTier>5</desireTier>
+		<tier>5</tier>
 		<minimumQuantity>3000</minimumQuantity>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 			   

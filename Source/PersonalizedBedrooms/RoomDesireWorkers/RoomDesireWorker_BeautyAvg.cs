@@ -12,7 +12,7 @@ namespace nuff.PersonalizedBedrooms
         int minScoreStage;
         public RoomDesireWorker_BeautyAvg(RoomDesire parent) : base(parent)
         {
-            minScoreStage = parent.desireTier + 1;
+            minScoreStage = parent.tier + 1;
         }
 
         public override bool IsMet(Pawn pawn, Room room)

@@ -9,17 +9,17 @@ namespace nuff.PersonalizedBedrooms
 {
     class RoomDesireWorker_RoomSize : RoomDesireWorker
     {
-        int desireTier;
+        int tier;
         public RoomDesireWorker_RoomSize(RoomDesire parent) : base(parent)
         {
-            desireTier = parent.desireTier;
+            tier = parent.tier;
         }
 
         public override bool IsMet(Pawn pawn, Room room)
         {
             float score = room.GetStat(RoomDesireDefOf.Space);
 
-            return score >= RoomDesireDefOf.Space.scoreStages[desireTier].minScore;
+            return score >= RoomDesireDefOf.Space.scoreStages[tier].minScore;
         }
     }
 }

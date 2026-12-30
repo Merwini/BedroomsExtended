@@ -8,7 +8,7 @@
 		<defName>npb_roomquality_tierone</defName>
 		<label>everything in room is poor quality or better</label>
 		<description>If it has a quality, it had better not be awful.</description>
-		<desireTier>1</desireTier>
+		<tier>1</tier>
 		<minimumQuality>Poor</minimumQuality>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
@@ -16,7 +16,7 @@
 		<defName>npb_roomquality_tiertwo</defName>
 		<label>everything in room is normal quality or better</label>
 		<description>If it has a quality, it has to be normal or better.</description>
-		<desireTier>2</desireTier>
+		<tier>2</tier>
 		<minimumQuality>Normal</minimumQuality>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
@@ -24,7 +24,7 @@
 		<defName>npb_roomquality_tierthree</defName>
 		<label>everything in room is good quality or better</label>
 		<description>If it has a quality, it has to be good or better.</description>
-		<desireTier>3</desireTier>
+		<tier>3</tier>
 		<minimumQuality>Good</minimumQuality>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
@@ -32,7 +32,7 @@
 		<defName>npb_roomquality_tierfour</defName>
 		<label>everything in room is excellent quality or better</label>
 		<description>If it has a quality, it has to be excellent or better.</description>
-		<desireTier>4</desireTier>
+		<tier>4</tier>
 		<minimumQuality>Excellent</minimumQuality>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
@@ -40,7 +40,7 @@
 		<defName>npb_roomquality_tierfive</defName>
 		<label>everything in room is masterwork quality or better</label>
 		<description>If it has a quality, it has to be masterwork or better.</description>
-		<desireTier>5</desireTier>
+		<tier>5</tier>
 		<minimumQuality>Masterwork</minimumQuality>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 </Defs>

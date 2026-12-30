@@ -16,7 +16,7 @@ namespace nuff.PersonalizedBedrooms
 
         public override bool IsMet(Pawn pawn, Room room)
         {
-            HashSet<TerrainDef> satisfyingTerrains = parent.satisfyingTerrainsExpanded;
+            HashSet<TerrainDef> satisfyingTerrains = parent.def.terrainDefSet;
             int cellsPercentageNeeded = parent.def.minimumQuantity;
             int cellsSatisfying = 0;
             int cellsTotal = 0;
@@ -28,11 +28,6 @@ namespace nuff.PersonalizedBedrooms
                     cellsSatisfying++;
                 }
             }
-            Log.Warning(parent.def.defName);
-            Log.Warning(cellsPercentageNeeded.ToString());
-            Log.Warning(((float)cellsPercentageNeeded /100).ToString());
-            Log.Warning(cellsTotal.ToString());
-            Log.Warning(cellsSatisfying.ToString());
             return ((float)cellsSatisfying / (float)cellsTotal) >= ((float)cellsPercentageNeeded / 100);
         }
     }

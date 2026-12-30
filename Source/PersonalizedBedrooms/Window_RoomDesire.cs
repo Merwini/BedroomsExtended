@@ -27,13 +27,13 @@ namespace nuff.PersonalizedBedrooms
         string colorYellow = "<color=#ffff14>";
 
 
-        public enum DesireTierStatus
+        public enum tierStatus
         {
             ACTIVE,
             INACTIVE
         }
 
-        internal string[] desireTierStrings =
+        internal string[] tierStrings =
         {
             "One", "Two", "Three", "Four", "Five"
         };
@@ -113,7 +113,7 @@ namespace nuff.PersonalizedBedrooms
                         displayTierColor = colorYellow;
                     }
 
-                    string tierLabel = $"<color=white>Tier {desireTierStrings[i]} desires. ({displayDesiresMet.ToString()}/{displayDesiresTotal.ToString()} met. Status: </color>{displayTierColor}{displayTierStatus}</color>";
+                    string tierLabel = $"<color=white>Tier {tierStrings[i]} desires. ({displayDesiresMet.ToString()}/{displayDesiresTotal.ToString()} met. Status: </color>{displayTierColor}{displayTierStatus}</color>";
                     list.Label(tierLabel);
                     foreach (KeyValuePair<RoomDesire, bool> entry in dictList[i])
                     {

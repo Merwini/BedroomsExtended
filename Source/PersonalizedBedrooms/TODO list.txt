@@ -4,7 +4,6 @@ Subclass RoomDesireDefs so they only have the fields relevant to their workers
 	- Make incompatibleWith target the classes, instead of listing defNames
 	- 
 
-
 OLD TODO:
 
 Make RoomDesireSet save and load ref to pawn, or at least set pawn = parent as Pawn

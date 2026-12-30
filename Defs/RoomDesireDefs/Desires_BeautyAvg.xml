@@ -8,34 +8,34 @@
 		<defName>npb_beautyavg_tierone</defName>
 		<label>pretty bedroom</label>
 		<description>I want my bedroom to be pretty.</description>
-		<desireTier>1</desireTier>
+		<tier>1</tier>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireRoomBeautyAvgBase">
 		<defName>npb_beautyavg_tiertwo</defName>
 		<label>beautiful bedroom</label>
 		<description>I want my bedroom to be beautiful.</description>
-		<desireTier>2</desireTier>
+		<tier>2</tier>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireRoomBeautyAvgBase">
 		<defName>npb_beautyavg_tierthree</defName>
 		<label>very beautiful bedroom</label>
 		<description>I want my bedroom to be very beautiful.</description>
-		<desireTier>3</desireTier>
+		<tier>3</tier>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireRoomBeautyAvgBase">
 		<defName>npb_beautyavg_tierfour</defName>
 		<label>extremely beautiful bedroom</label>
 		<description>I want my bedroom to be extremely beautiful.</description>
-		<desireTier>4</desireTier>
+		<tier>4</tier>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireRoomBeautyAvgBase">
 		<defName>npb_beautyavg_tierfive</defName>
 		<label>unbelievably beautiful bedroom</label>
 		<description>I want my bedroom to be unbelievably beautiful.</description>
-		<desireTier>5</desireTier>
+		<tier>5</tier>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 </Defs>

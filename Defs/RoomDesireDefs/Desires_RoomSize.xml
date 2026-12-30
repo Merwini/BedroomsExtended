@@ -8,35 +8,35 @@
 		<defName>npb_roomsize_tierone</defName>
 		<label>room at least average-sized</label>
 		<description>I want my bedroom to be at least average-sized.</description>
-		<desireTier>1</desireTier>
+		<tier>1</tier>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 	
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireRoomSizeBase">
 		<defName>npb_roomsize_tiertwo</defName>
 		<label>room at least somewhat spacious</label>
 		<description>I want my bedroom to be at least somewhat spacious.</description>
-		<desireTier>2</desireTier>
+		<tier>2</tier>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireRoomSizeBase">
 		<defName>npb_roomsize_tierthree</defName>
 		<label>room at least quite spacious</label>
 		<description>I want my bedroom to be at least quite spacious.</description>
-		<desireTier>3</desireTier>
+		<tier>3</tier>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireRoomSizeBase">
 		<defName>npb_roomsize_tierfour</defName>
 		<label>room at least very spacious</label>
 		<description>I want my bedroom to be at least very spacious.</description>
-		<desireTier>4</desireTier>
+		<tier>4</tier>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireRoomSizeBase">
 		<defName>npb_roomsize_tierfive</defName>
 		<label>room at least extremely spacious</label>
 		<description>I want my bedroom to be extremely spacious.</description>
-		<desireTier>5</desireTier>
+		<tier>5</tier>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 	
 </Defs>

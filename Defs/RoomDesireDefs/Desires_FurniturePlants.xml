@@ -5,7 +5,7 @@
 		<defName>npb_plantpot_tierone</defName>
 		<label>one plant pot</label>
 		<description>I want my own houseplant, doesn't matter what kind.</description>
-		<desireTier>1</desireTier>
+		<tier>1</tier>
 		<thingRequirements>
 			<li>
 				<satisfyingThings>
@@ -20,7 +20,7 @@
 		<defName>npb_plantpot_tiertwo</defName>
 		<label>two plant pots</label>
 		<description>I want two houseplants.</description>
-		<desireTier>2</desireTier>
+		<tier>2</tier>
 		<thingRequirements>
 			<li>
 				<satisfyingThings>
@@ -35,7 +35,7 @@
 		<defName>npb_plantpot_tierthree</defName>
 		<label>four plant pots</label>
 		<description>I want four houseplants.</description>
-		<desireTier>3</desireTier>
+		<tier>3</tier>
 		<thingRequirements>
 			<li>
 				<satisfyingThings>
@@ -50,7 +50,7 @@
 		<defName>npb_plantpot_tierfour</defName>
 		<label>six plant pots</label>
 		<description>I want six houseplants.</description>
-		<desireTier>4</desireTier>
+		<tier>4</tier>
 		<thingRequirements>
 			<li>
 				<satisfyingThings>
@@ -65,7 +65,7 @@
 		<defName>npb_plantpot_tierfive</defName>
 		<label>eight plant pots</label>
 		<description>I want eight houseplants.</description>
-		<desireTier>5</desireTier>
+		<tier>5</tier>
 		<thingRequirements>
 			<li>
 				<satisfyingThings>

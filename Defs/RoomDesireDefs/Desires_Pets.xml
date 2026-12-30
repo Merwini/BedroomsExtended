@@ -8,7 +8,7 @@
 		<defName>npb_roompets_tiertwo</defName>
 		<label>a housepet</label>
 		<description>I want an animal that sleeps in my room, in a sleeping spot, pet bed, or pet box.</description>
-		<desireTier>2</desireTier>
+		<tier>2</tier>
 		<minimumQuantity>1</minimumQuantity>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
@@ -16,7 +16,7 @@
 		<defName>npb_roompets_tierthree</defName>
 		<label>two housepets</label>
 		<description>I want two animals that sleep in my room, in a sleeping spot, pet bed, or pet box.</description>
-		<desireTier>3</desireTier>
+		<tier>3</tier>
 		<minimumQuantity>2</minimumQuantity>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
@@ -24,7 +24,7 @@
 		<defName>npb_roompets_tierfour</defName>
 		<label>three housepets</label>
 		<description>I want three animals that sleep in my room, in a sleeping spot, pet bed, or pet box.</description>
-		<desireTier>4</desireTier>
+		<tier>4</tier>
 		<minimumQuantity>3</minimumQuantity>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
@@ -32,7 +32,7 @@
 		<defName>npb_roompets_tierfive</defName>
 		<label>four housepets</label>
 		<description>I want four animals that sleep in my room, in a sleeping spot, pet bed, or pet box.</description>
-		<desireTier>5</desireTier>
+		<tier>5</tier>
 		<minimumQuantity>4</minimumQuantity>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 </Defs>

@@ -49,7 +49,7 @@ namespace nuff.PersonalizedBedrooms
             {
                 RoomDesire rd = new RoomDesire(rdd);
                 desiresDictionary.Add(rdd,rd);
-                SortDesireTier(rd);
+                Sorttier(rd);
 
                 if (rd.worker is RoomDesireWorker_Floor)
                 {
@@ -58,9 +58,9 @@ namespace nuff.PersonalizedBedrooms
             }
         }
 
-        static void SortDesireTier(RoomDesire rd)
+        static void Sorttier(RoomDesire rd)
         {
-            switch (rd.desireTier)
+            switch (rd.tier)
             {
                 case 1:
                     desiresByTier[0].Add(rd);

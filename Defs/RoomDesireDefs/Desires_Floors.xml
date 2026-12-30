@@ -1,40 +1,33 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-	<nuff.PersonalizedBedrooms.RoomDesireDef Abstract="True" Name="DesireFloorBase">
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor Abstract="True" Name="DesireFloorBase">
 		<workerClass>nuff.PersonalizedBedrooms.RoomDesireWorker_Floor</workerClass>
+		<!-- worker uses minimumQuantity as the minimum % of cells in the room -->
 		<minimumQuantity>50</minimumQuantity>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
 	
 	<!-- TIER ONE -->
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFloorBase">
-		<defName>npb_allfloored_tierone</defName>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor ParentName="DesireFloorBase">
+		<defName>NPB_Allfloored</defName>
 		<label>fully floored</label>
 		<description>I don't care what kind of floor it is, but I expect my bedroom to have a constructed floor.</description>
-		<desireTier>1</desireTier>
+		<tier>1</tier>
 		<satisfyingTerrains>
 			<li>StrawMatting</li>
 		</satisfyingTerrains>
 		<minimumQuantity>100</minimumQuantity>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
-
-	<!-- TIER TWO -->
-	<nuff.PersonalizedBedrooms.RoomDesireDef Abstract="True" ParentName="DesireFloorBase" Name="DesireFloorBaseTwo">
-		<desireTier>2</desireTier>
-		<upgradesFrom>
-			<li>npb_allfloored_tierone</li>
-		</upgradesFrom>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
 	
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFloorBaseTwo">
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor ParentName="DesireFloorBaseTwo">
 		<defName>npb_woodfloored_tiertwo</defName>
 		<label>wooden floor</label>
 		<description>I want at least half my bedroom to be wooden floor.</description>
 		<satisfyingTerrains>
 			<li>WoodPlankFloor</li>
 		</satisfyingTerrains>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
 	
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFloorBaseTwo">
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor ParentName="DesireFloorBaseTwo">
 		<defName>npb_stonefloored_tiertwo</defName>
 		<label>stone floor</label>
 		<description>I want at least half my bedroom to be a stone floor. I don't care what kind of stone, or whether it's flagstone or bricks.</description>
@@ -42,9 +35,9 @@
 			<!--All the flagstone stone floors start with Flagstone, so this is fine-->
 			<li>Flagstone</li>
 		</satisfyingTerrains>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
 	
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFloorBaseTwo">
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor ParentName="DesireFloorBaseTwo">
 		<defName>npb_metalfloored_tiertwo</defName>
 		<label>concrete or metal floor</label>
 		<description>I want at least half my bedroom to be a concrete or metallic floor. Concrete, paved tile, steel, silver, sterile, or gold are all fine.</description>
@@ -52,16 +45,16 @@
 			<li>Concrete</li>
 			<li>PavedTile</li>
 		</satisfyingTerrains>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
 
 	<!-- TIER THREE -->
-	<nuff.PersonalizedBedrooms.RoomDesireDef Abstract="True" ParentName="DesireFloorBase" Name="DesireFloorBaseThree">
-		<desireTier>3</desireTier>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor Abstract="True" ParentName="DesireFloorBase" Name="DesireFloorBaseThree">
+		<tier>3</tier>
 		<upgradesFrom>
 			<li>npb_allfloored_tierone</li>
 		</upgradesFrom>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFloorBaseThree">
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor ParentName="DesireFloorBaseThree">
 		<defName>npb_stonefloored_tierthree</defName>
 		<label>brick floor</label>
 		<description>I want at least half my bedroom to be brick floor. I don't care what kind of stone.</description>
@@ -76,9 +69,9 @@
 		<upgradesFrom>
 			<li>npb_stonefloored_tiertwo</li>
 		</upgradesFrom>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
 	
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFloorBaseThree">
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor ParentName="DesireFloorBaseThree">
 		<defName>npb_metalfloored_tierthree</defName>
 		<label>metal floor</label>
 		<description>I want at least half my bedroom to be a metallic floor. Steel, silver, sterile, or gold.</description>
@@ -88,8 +81,8 @@
 		<upgradesFrom>
 			<li>npb_metalfloored_tiertwo</li>
 		</upgradesFrom>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFloorBaseThree">
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor ParentName="DesireFloorBaseThree">
 		<defName>npb_carpetfloored_tierthree</defName>
 		<label>carpeted floor</label>
 		<description>I want nice, soft carpet in my bedroom. It doesn't matter what color.</description>
@@ -97,16 +90,16 @@
 			<!--Implied defs for the colors of carpet will all start with Carpet-->
 			<li>Carpet</li>
 		</satisfyingTerrains>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
 
 	<!-- TIER FOUR -->
-	<nuff.PersonalizedBedrooms.RoomDesireDef Abstract="True" ParentName="DesireFloorBase" Name="DesireFloorBaseFour">
-		<desireTier>4</desireTier>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor Abstract="True" ParentName="DesireFloorBase" Name="DesireFloorBaseFour">
+		<tier>4</tier>
 		<upgradesFrom>
 			<li>npb_allfloored_tierone</li>
 		</upgradesFrom>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFloorBaseFour">
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor ParentName="DesireFloorBaseFour">
 		<defName>npb_metalfloored_tierfour</defName>
 		<label>silver metal floor or better</label>
 		<description>I want at least half my bedroom to be a fancy metallic floor. Silver or gold.</description>
@@ -116,9 +109,9 @@
 		<upgradesFrom>
 			<li>npb_metalfloored_tierthree</li>
 		</upgradesFrom>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
 	
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFloorBaseFour">
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor ParentName="DesireFloorBaseFour">
 		<defName>npb_sterilefloored_tierfour</defName>
 		<label>sterile tile floor</label>
 		<description>I want at least half my bedroom to be sterile tile.</description>
@@ -128,17 +121,17 @@
 		<upgradesFrom>
 			<li>npb_metalfloored_tierthree</li>
 		</upgradesFrom>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
 	
 
 	<!-- TIER FIVE -->
-	<nuff.PersonalizedBedrooms.RoomDesireDef Abstract="True" ParentName="DesireFloorBase" Name="DesireFloorBaseFive">
-		<desireTier>5</desireTier>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor Abstract="True" ParentName="DesireFloorBase" Name="DesireFloorBaseFive">
+		<tier>5</tier>
 		<upgradesFrom>
 			<li>npb_allfloored_tierone</li>
 		</upgradesFrom>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFloorBaseFive">
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor ParentName="DesireFloorBaseFive">
 		<defName>npb_metalfloored_tierfive</defName>
 		<label>gold metal floor</label>
 		<description>I want at least half my bedroom to be the finest of metallic floors. Only gold will do.</description>
@@ -148,6 +141,6 @@
 		<upgradesFrom>
 			<li>npb_metalfloored_tierfour</li>
 		</upgradesFrom>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
 	<!--Fine floors will probably be tier four or five, but will be added in a separate file-->
 </Defs>

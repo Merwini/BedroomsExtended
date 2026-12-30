@@ -99,14 +99,14 @@ namespace nuff.PersonalizedBedrooms
             }
         }
 
-        public List<RoomDesire> ReturnDesiresFromUpgrades(int desireTier, int desiresDesired)
+        public List<RoomDesire> ReturnDesiresFromUpgrades(int tier, int desiresDesired)
         {
             List<RoomDesire> possibleDesires = new List<RoomDesire>();
             List<RoomDesire> selectedDesires = new List<RoomDesire>();
             int desiresSelected = 0;
 
             //attempt to select desires that are upgradesof existing ones
-            foreach (RoomDesire desire in RoomDesireMain.desiresByTier[desireTier])
+            foreach (RoomDesire desire in RoomDesireMain.desiresByTier[tier])
             {
                 foreach (RoomDesire desire2 in desire.upgradesFrom)
                 {
@@ -131,7 +131,7 @@ namespace nuff.PersonalizedBedrooms
             return selectedDesires;
         }
 
-        public List<RoomDesire> ReturnDesiresFromRandom(int desireTier, int desiresDesired)
+        public List<RoomDesire> ReturnDesiresFromRandom(int tier, int desiresDesired)
         {
             List<RoomDesire> possibleDesires = new List<RoomDesire>();
             List<RoomDesire> selectedDesires = new List<RoomDesire>();
@@ -142,7 +142,7 @@ namespace nuff.PersonalizedBedrooms
                 return selectedDesires;
 
             //populate list of possibleDesires, check against already selected desires for incompatibility
-            foreach (RoomDesire desire in RoomDesireMain.desiresByTier[desireTier])
+            foreach (RoomDesire desire in RoomDesireMain.desiresByTier[tier])
             {
                 possibleDesires.Add(desire);
             }
@@ -292,7 +292,7 @@ namespace nuff.PersonalizedBedrooms
         {
             foreach (RoomDesire desire in roomDesireHashSet)
             {
-                roomDesireListList[desire.desireTier - 1].Add(desire);
+                roomDesireListList[desire.tier - 1].Add(desire);
             }
         }
 

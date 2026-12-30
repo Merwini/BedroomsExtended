@@ -4,7 +4,7 @@
 		<defName>npb_bedroomcombo_tierone</defName>
 		<label>an endtable</label>
 		<description>I want an endtable to put my stuff on. Material and quality don't matter.</description>
-		<desireTier>1</desireTier>
+		<tier>1</tier>
 		<thingRequirements>
 			<li>
 				<satisfyingThings>
@@ -18,7 +18,7 @@
 		<defName>npb_bedroomcombo_tiertwo</defName>
 		<label>an endtable and a dresser</label>
 		<description>I want an endtable and a dresser. Material and quality don't matter.</description>
-		<desireTier>2</desireTier>
+		<tier>2</tier>
 		<thingRequirements>
 			<li>
 				<satisfyingThings>
@@ -37,7 +37,7 @@
 		<defName>npb_bedroomcombo_tierthree</defName>
 		<label>two endtables and two dressers</label>
 		<description>I want lots of furniture. Two endtables for my bed, and two dresser. Material and quality don't matter.</description>
-		<desireTier>3</desireTier>
+		<tier>3</tier>
 		<thingRequirements>
 			<li>
 				<satisfyingThings>
@@ -58,7 +58,7 @@
 		<defName>npb_bedroomcombo_tierfour</defName>
 		<label>two endtables and two dressers, excellent quality or better</label>
 		<description>I want lots of furniture. Two endtables and two dressers. Material doesn't matter, but they need to be excellent quality or better.</description>
-		<desireTier>4</desireTier>
+		<tier>4</tier>
 		<thingRequirements>
 			<li>
 				<satisfyingThings>
@@ -81,7 +81,7 @@
 		<defName>npb_bedroomcombo_tierfive</defName>
 		<label>two endtables and two dressers, masterwork quality or better</label>
 		<description>I want lots of furniture. Two endtables and two dressers. Material doesn't matter, but they need to be masterwork quality or better.</description>
-		<desireTier>5</desireTier>
+		<tier>5</tier>
 		<thingRequirements>
 			<li>
 				<satisfyingThings>

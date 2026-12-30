@@ -29,15 +29,13 @@ namespace nuff.PersonalizedBedrooms
 
         internal HashSet<ThingDef> satisfyingThingsExpanded = new HashSet<ThingDef>();
 
-        internal HashSet<TerrainDef> satisfyingTerrainsExpanded = new HashSet<TerrainDef>();
-
-        internal int desireTier;
+        internal int tier;
 
         internal RoomDesire(RoomDesireDef def)
         {
             this.def = def;
             this.label = def.label;
-            this.desireTier = def.desireTier;
+            this.tier = def.tier;
             for (int i = 0; i < def.incompatibleWith.Count; i++)
             {
                 incompatibleWith.Add(RoomDesireMain.desiresDictionary.TryGetValue(def.incompatibleWith[i]));
@@ -114,8 +112,7 @@ namespace nuff.PersonalizedBedrooms
             Scribe_Collections.Look(ref upgradesFrom, "upgradesFrom", LookMode.Reference);
             Scribe_Collections.Look(ref incompatibleWith, "incompatibleWith", LookMode.Reference);
             Scribe_Collections.Look(ref satisfyingThingsExpanded, "satisfyingThingsExpanded", LookMode.Def);
-            Scribe_Collections.Look(ref satisfyingTerrainsExpanded, "satisfyingTerrainsExpanded", LookMode.Def);
-            Scribe_Values.Look(ref desireTier, "desireTier");
+            Scribe_Values.Look(ref tier, "tier");
 
             if (Scribe.mode == LoadSaveMode.Saving)
             {
