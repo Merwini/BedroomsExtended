@@ -21,6 +21,6 @@ namespace nuff.PersonalizedBedrooms
             //at some point, maybe a gameComponent, check ideoligions for what memes they have active
         }
 
-        internal static Dictionary<MemeDef, List<RoomDesireDef>> memeToDesireDictionary;
+        internal static Dictionary<MemeDef, List<RoomDesireDef>> memeToDesireDictionary = new();
     }
 }

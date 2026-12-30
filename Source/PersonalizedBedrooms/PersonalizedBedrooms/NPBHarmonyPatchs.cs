@@ -17,7 +17,7 @@ namespace nuff.PersonalizedBedrooms
         static HarmonyPatches()
         {
             Harmony harmony = new Harmony("nuff.rimworld.personalized_bedrooms");
-            harmony.PatchAll();
+            harmony.PatchAll(Assembly.GetExecutingAssembly());
         }
 
         [HarmonyPatch(typeof(Toils_LayDown))]

@@ -18,6 +18,6 @@ namespace nuff.PersonalizedBedrooms
             //if it has an associated trait, add the trait to the dictionary as a key, and add the desire to the associated value list
         }
 
-        internal static Dictionary<TraitDef, List<RoomDesireDef>> traitToDesireDictionary;
+        internal static Dictionary<TraitDef, List<RoomDesireDef>> traitToDesireDictionary = new();
     }
 }
