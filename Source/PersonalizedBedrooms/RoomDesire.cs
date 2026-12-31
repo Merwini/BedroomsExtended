@@ -40,16 +40,6 @@ namespace nuff.PersonalizedBedrooms
             {
                 incompatibleWith.Add(RoomDesireMain.desiresDictionary.TryGetValue(def.incompatibleWith[i]));
             }
-            //TODO finish filling fields
-            if (def.workerClass.IsSubclassOf(typeof(RoomDesireWorker)))
-            {
-                worker = (RoomDesireWorker)Activator.CreateInstance(def.workerClass, this);
-            }
-            else
-            {
-                Log.Error("Error: RoomDesire \"" + label + "\" has an invalid RoomDesireWorker. Using default worker.");
-                worker = (RoomDesireWorker)Activator.CreateInstance(typeof(RoomDesireWorker_Default), this);
-            }
 
             thingRequirements = def.thingRequirements;
             if (!thingRequirements.NullOrEmpty<ThingRequirement>())
@@ -113,22 +103,6 @@ namespace nuff.PersonalizedBedrooms
             Scribe_Collections.Look(ref incompatibleWith, "incompatibleWith", LookMode.Reference);
             Scribe_Collections.Look(ref satisfyingThingsExpanded, "satisfyingThingsExpanded", LookMode.Def);
             Scribe_Values.Look(ref tier, "tier");
-
-            if (Scribe.mode == LoadSaveMode.Saving)
-            {
-                string workerClassName = worker?.GetType()?.FullName;
-                Scribe_Values.Look(ref workerClassName, "workerClass");
-            }
-            else if (Scribe.mode == LoadSaveMode.LoadingVars)
-            {
-                string workerClassName = null;
-                Scribe_Values.Look(ref workerClassName, "workerClass");
-                if (!string.IsNullOrEmpty(workerClassName))
-                {
-                    Type workerClass = GenTypes.GetTypeInAnyAssembly(workerClassName);
-                    worker = (RoomDesireWorker)Activator.CreateInstance(workerClass, this);
-                }
-            }
         }
 
         public string GetUniqueLoadID()

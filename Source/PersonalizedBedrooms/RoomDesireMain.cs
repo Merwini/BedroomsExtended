@@ -10,36 +10,13 @@ namespace nuff.PersonalizedBedrooms
     [StaticConstructorOnStartup]
     class RoomDesireMain
     {
-        internal static Dictionary<RoomDesireDef,RoomDesire> desiresDictionary = new Dictionary<RoomDesireDef, RoomDesire>();
-
-        internal static List<HashSet<RoomDesire>> desiresByTier = new List<HashSet<RoomDesire>>
-        {
-            new HashSet<RoomDesire>(),
-            new HashSet<RoomDesire>(),
-            new HashSet<RoomDesire>(),
-            new HashSet<RoomDesire>(),
-            new HashSet<RoomDesire>()
-        };
-
-        internal static HashSet<TerrainDef> terrainHashSet = new HashSet<TerrainDef>();
-        internal static HashSet<RoomDesire> terrainDesires = new HashSet<RoomDesire>();
+        internal static Dictionary<int, List<RoomDesireDef>> desireTierDictionary = new();
 
         static RoomDesireMain()
         {
-            FillTerrainHashSet();
             InstantiateAllDesires();
             FrontFillUpgrades();
-            BackFillSatisfiers();
             FillIncompatibilities();
-        }
-
-        //I think making a HashSet will save cycles in the long run. Also necessary due to implied defs created at runtime
-        internal static void FillTerrainHashSet()
-        {
-            foreach (TerrainDef td in DefDatabase<TerrainDef>.AllDefs)
-            {
-                terrainHashSet.Add(td);
-            }
         }
 
         static void InstantiateAllDesires()
@@ -107,20 +84,6 @@ namespace nuff.PersonalizedBedrooms
                         {
                             rd.upgradesFrom.UnionWith(rd2.upgradesFrom);
                         }
-                    }
-                }
-            }
-        }
-
-        static void BackFillSatisfiers()
-        {
-            for (int i = 4; i >= 0; i--)
-            {
-                foreach (RoomDesire rd in desiresByTier[i])
-                {
-                    foreach (RoomDesire rd2 in rd.upgradesFrom)
-                    {
-                        rd2.satisfyingTerrainsExpanded.UnionWith(rd.satisfyingTerrainsExpanded);
                     }
                 }
             }

@@ -12,6 +12,20 @@ namespace nuff.PersonalizedBedrooms;
 public class RoomDesireDef : Def
 {
     public Type workerClass;
+    private RoomDesireWorker workerInt;
+    public RoomDesireWorker Worker
+    {
+        get
+        {
+            if (workerInt == null)
+            {
+                workerInt = (RoomDesireWorker)Activator.CreateInstance(workerClass);
+                workerInt.def = this;
+            }
+
+            return workerInt;
+        }
+    }
     
     public int tier;
 
@@ -31,10 +45,15 @@ public class RoomDesireDef : Def
 
     public List<RoyalTitleDef> associatedTitles;
 
-    public RoomDesire registeredDesire;
-
-    public RoomDesire GetRoomDesire()
+    public override IEnumerable<string> ConfigErrors()
     {
-        return this.registeredDesire;
+        foreach (var error in base.ConfigErrors())
+            yield return error;
+
+        if (workerClass == null)
+            yield return "Missing workerClass.";
+            
+        else if (!workerClass.IsSubclassOf(typeof(RoomDesireWorker)))
+            yield return "Invalid workerClass.";
     }
 }

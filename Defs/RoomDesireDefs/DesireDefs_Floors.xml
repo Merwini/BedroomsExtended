@@ -1,14 +1,16 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor Abstract="True" Name="DesireFloorBase">
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor Abstract="True" Name="NPB_DesireFloorBase">
 		<workerClass>nuff.PersonalizedBedrooms.RoomDesireWorker_Floor</workerClass>
 		<!-- worker uses minimumQuantity as the minimum % of cells in the room -->
 		<minimumQuantity>50</minimumQuantity>
 	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
+
+
 	
 	<!-- TIER ONE -->
 	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor ParentName="DesireFloorBase">
-		<defName>NPB_Allfloored</defName>
+		<defName>NPB_AllFloored</defName>
 		<label>fully floored</label>
 		<description>I don't care what kind of floor it is, but I expect my bedroom to have a constructed floor.</description>
 		<tier>1</tier>
@@ -17,9 +19,15 @@
 		</satisfyingTerrains>
 		<minimumQuantity>100</minimumQuantity>
 	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
+
+	<!-- TIER TWO -->
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor ParentNamt="NPB_DesireFloorBase" Abstract="True" Name="NPB_DesireFloorBaseTwo">
+		<upgradesFrom>NPB_AllFloored</upgradesFrom>
+		<tier>2</tier>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
 	
 	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor ParentName="DesireFloorBaseTwo">
-		<defName>npb_woodfloored_tiertwo</defName>
+		<defName>NPB_WoodFloor</defName>
 		<label>wooden floor</label>
 		<description>I want at least half my bedroom to be wooden floor.</description>
 		<satisfyingTerrains>
@@ -28,11 +36,10 @@
 	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
 	
 	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor ParentName="DesireFloorBaseTwo">
-		<defName>npb_stonefloored_tiertwo</defName>
+		<defName>NPB_FlagstoneFloor</defName>
 		<label>stone floor</label>
 		<description>I want at least half my bedroom to be a stone floor. I don't care what kind of stone, or whether it's flagstone or bricks.</description>
 		<satisfyingTerrains>
-			<!--All the flagstone stone floors start with Flagstone, so this is fine-->
 			<li>Flagstone</li>
 		</satisfyingTerrains>
 	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>

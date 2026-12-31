@@ -6,29 +6,28 @@ using System.Threading.Tasks;
 using Verse;
 using RimWorld;
 
-namespace nuff.PersonalizedBedrooms
-{
-    public class RoomDesireWorker_Floor : RoomDesireWorker
-    {
-         public RoomDesireWorker_Floor(RoomDesire parent) : base(parent)
-        {
-        }
+namespace nuff.PersonalizedBedrooms;
 
-        public override bool IsMet(Pawn pawn, Room room)
+public class RoomDesireWorker_Floor : RoomDesireWorker
+{
+    public override bool IsMet(Pawn pawn, Room room)
+    {
+        if (def is not RoomDesireDef_Floor floorDef)
+            return false;
+
+        HashSet<TerrainDef> satisfyingTerrains = floorDef.terrainDefSet;
+        int cellsPercentageNeeded = floorDef.minimumQuantity;
+        int cellsSatisfying = 0;
+        int cellsTotal = 0;
+        foreach (IntVec3 cell in room.Cells)
         {
-            HashSet<TerrainDef> satisfyingTerrains = parent.def.terrainDefSet;
-            int cellsPercentageNeeded = parent.def.minimumQuantity;
-            int cellsSatisfying = 0;
-            int cellsTotal = 0;
-            foreach (IntVec3 cell in room.Cells)
+            cellsTotal++;
+            var cellTerrain = cell.GetTerrain(room.Map);
+            if (satisfyingTerrains.Contains(cellTerrain))
             {
-                cellsTotal++;
-                if (satisfyingTerrains.Contains(cell.GetTerrain(room.Map)))
-                {
-                    cellsSatisfying++;
-                }
+                cellsSatisfying++;
             }
-            return ((float)cellsSatisfying / (float)cellsTotal) >= ((float)cellsPercentageNeeded / 100);
         }
+        return ((float)cellsSatisfying / (float)cellsTotal) >= ((float)cellsPercentageNeeded / 100);
     }
 }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Verse;
 using RimWorld;
 
@@ -25,14 +26,14 @@ public class RoomDesireDef_Floor : RoomDesireDef
         {
             foreach (var item in satisfyingTerrainTemplateDefs)
             {
-                var terrainsFromTemplate = DefDatabase<TerrainDef>.AllDefs.Where(t => t.defName.StartsWith(item.defName));
+                List<TerrainDef> terrainsFromTemplate = DefDatabase<TerrainDef>.AllDefsListForReading.Where(t => t.defName.StartsWith(item.defName)).ToList();
                 if (!terrainsFromTemplate.NullOrEmpty())
                 {
                     terrainDefSet.AddRange(terrainsFromTemplate);
                 }
                 else
                 {
-                    Log.Error($"[PersonalizedBedrooms] Did not find any TerrainDefs derived from TerrainTemplateDef with defName {TerrainTemplateDef.defName}");
+                    Log.Error($"[PersonalizedBedrooms] Did not find any TerrainDefs derived from TerrainTemplateDef with defName {item.defName}");
                 }
             }
         }

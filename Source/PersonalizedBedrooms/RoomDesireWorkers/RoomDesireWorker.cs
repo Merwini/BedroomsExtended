@@ -5,17 +5,11 @@ using System.Text;
 using System.Threading.Tasks;
 using Verse;
 
-namespace nuff.PersonalizedBedrooms
-{
+namespace nuff.PersonalizedBedrooms;
+
     public abstract class RoomDesireWorker
     {
-        public RoomDesire parent;
-
-        public RoomDesireWorker(RoomDesire parent)
-        {
-            this.parent = parent;
-        }
+        public RoomDesireDef def;
 
         public abstract bool IsMet(Pawn pawn, Room room);
     }
-}

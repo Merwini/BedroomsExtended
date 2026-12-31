@@ -5,17 +5,12 @@ using System.Text;
 using System.Threading.Tasks;
 using Verse;
 
-namespace nuff.PersonalizedBedrooms
-{
-    public class RoomDesireWorker_Default : RoomDesireWorker
-    {
-        public RoomDesireWorker_Default(RoomDesire parent) : base(parent)
-        {
-        }
+namespace nuff.PersonalizedBedrooms;
 
-        public override bool IsMet(Pawn pawn, Room room)
-        {
-            return false;
-        }
+public class RoomDesireWorker_Default : RoomDesireWorker
+{
+    public override bool IsMet(Pawn pawn, Room room)
+    {
+        return false;
     }
 }

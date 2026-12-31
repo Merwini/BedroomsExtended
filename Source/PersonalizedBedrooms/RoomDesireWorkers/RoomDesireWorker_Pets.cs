@@ -6,35 +6,30 @@ using System.Threading.Tasks;
 using Verse;
 using RimWorld;
 
-namespace nuff.PersonalizedBedrooms
+namespace nuff.PersonalizedBedrooms;
+
+public class RoomDesireWorker_Pets : RoomDesireWorker
 {
-    public class RoomDesireWorker_Pets : RoomDesireWorker
+    public override bool IsMet(Pawn pawn, Room room)
     {
-        public RoomDesireWorker_Pets(RoomDesire parent) : base(parent)
-        {
-        }
+        CompPersonalizedBedroom comp = pawn.TryGetComp<CompPersonalizedBedroom>();
+        List<Thing> thingsInRoom = comp.thingsInRoomCache;
+        int petsRequired = def.minimumQuantity;
+        int petsFound = 0;
 
-        public override bool IsMet(Pawn pawn, Room room)
+        for (int i = 0; i < thingsInRoom.Count; i++)
         {
-            CompPersonalizedBedroom comp = pawn.TryGetComp<CompPersonalizedBedroom>();
-            List<Thing> thingsInRoom = comp.thingsInRoomCache;
-            int petsRequired = parent.def.minimumQuantity;
-            int petsFound = 0;
+            Thing thing = thingsInRoom[i];
 
-            for (int i = 0; i < thingsInRoom.Count; i++)
+            if (thing is Building_Bed bed 
+                && bed.def.building.bed_humanlike == false
+                && bed.OwnersForReading.Count != 0)
             {
-                Thing thing = thingsInRoom[i];
-
-                if (thing is Building_Bed bed 
-                    && bed.def.building.bed_humanlike == false
-                    && bed.OwnersForReading.Count != 0)
-                {
-                    petsFound++;
-                }
+                petsFound++;
             }
-
-
-            return petsFound >= petsRequired;
         }
+
+
+        return petsFound >= petsRequired;
     }
 }

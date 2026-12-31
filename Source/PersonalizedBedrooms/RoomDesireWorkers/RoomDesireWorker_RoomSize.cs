@@ -5,21 +5,14 @@ using System.Text;
 using System.Threading.Tasks;
 using Verse;
 
-namespace nuff.PersonalizedBedrooms
+namespace nuff.PersonalizedBedrooms;
+
+class RoomDesireWorker_RoomSize : RoomDesireWorker
 {
-    class RoomDesireWorker_RoomSize : RoomDesireWorker
+    public override bool IsMet(Pawn pawn, Room room)
     {
-        int tier;
-        public RoomDesireWorker_RoomSize(RoomDesire parent) : base(parent)
-        {
-            tier = parent.tier;
-        }
+        float score = room.GetStat(RoomDesireDefOf.Space);
 
-        public override bool IsMet(Pawn pawn, Room room)
-        {
-            float score = room.GetStat(RoomDesireDefOf.Space);
-
-            return score >= RoomDesireDefOf.Space.scoreStages[tier].minScore;
-        }
+        return score >= RoomDesireDefOf.Space.scoreStages[def.tier].minScore;
     }
 }

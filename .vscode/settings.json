@@ -1,3 +1,7 @@
 {
-    "dotnet.defaultSolution": "Source/PersonalizedBedrooms/PersonalizedBedrooms.sln"
+    "dotnet.defaultSolution": "Source/PersonalizedBedrooms/PersonalizedBedrooms.sln",
+    "files.associations": {
+        "*.xml": "html"
+    },
+    "html.autoClosingTags": true
 }

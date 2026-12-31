@@ -6,30 +6,23 @@ using System.Threading.Tasks;
 using Verse;
 using RimWorld;
 
-namespace nuff.PersonalizedBedrooms
+namespace nuff.PersonalizedBedrooms;
+
+class RoomDesireWorker_BeautyMax : RoomDesireWorker
 {
-    class RoomDesireWorker_BeautyMax : RoomDesireWorker
+    public override bool IsMet(Pawn pawn, Room room)
     {
-        int minimumBeauty;
-        public RoomDesireWorker_BeautyMax(RoomDesire parent) : base(parent)
+        bool isMet = false;
+        CompPersonalizedBedroom comp = pawn.TryGetComp<CompPersonalizedBedroom>();
+        foreach (Thing thing in comp.thingsInRoomCache)
         {
-            minimumBeauty = parent.def.minimumQuantity;
-        }
-
-        public override bool IsMet(Pawn pawn, Room room)
-        {
-            bool isMet = false;
-            CompPersonalizedBedroom comp = pawn.TryGetComp<CompPersonalizedBedroom>();
-            foreach (Thing thing in comp.thingsInRoomCache)
+            if (thing is Building building && building.GetStatValue(StatDefOf.Beauty) >= def.minimumBeauty)
             {
-                if (thing is Building building && building.GetStatValue(StatDefOf.Beauty) >= minimumBeauty)
-                {
-                    isMet = true;
-                    break;
-                }
+                isMet = true;
+                break;
             }
-
-            return isMet;
         }
+
+        return isMet;
     }
 }

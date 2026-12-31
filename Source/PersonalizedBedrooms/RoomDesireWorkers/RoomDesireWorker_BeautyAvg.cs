@@ -5,21 +5,14 @@ using System.Text;
 using System.Threading.Tasks;
 using Verse;
 
-namespace nuff.PersonalizedBedrooms
+namespace nuff.PersonalizedBedrooms;
+
+public class RoomDesireWorker_BeautyAvg : RoomDesireWorker
 {
-    public class RoomDesireWorker_BeautyAvg : RoomDesireWorker
+    public override bool IsMet(Pawn pawn, Room room)
     {
-        int minScoreStage;
-        public RoomDesireWorker_BeautyAvg(RoomDesire parent) : base(parent)
-        {
-            minScoreStage = parent.tier + 1;
-        }
+        float score = room.GetStat(RoomDesireDefOf.Beauty);
 
-        public override bool IsMet(Pawn pawn, Room room)
-        {
-            float score = room.GetStat(RoomDesireDefOf.Beauty);
-
-            return score >= RoomDesireDefOf.Beauty.scoreStages[minScoreStage].minScore;
-        }
+        return score >= RoomDesireDefOf.Beauty.scoreStages[def.tier + 1].minScore;
     }
 }
