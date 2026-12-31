@@ -1,14 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Verse;
+﻿using Verse;
 using RimWorld;
 
 namespace nuff.PersonalizedBedrooms;
 
-class RoomDesireWorker_BeautyMax : RoomDesireWorker
+public class RoomDesireWorker_BeautyMax : RoomDesireWorker
 {
     public override bool IsMet(Pawn pawn, Room room)
     {
@@ -16,7 +11,7 @@ class RoomDesireWorker_BeautyMax : RoomDesireWorker
         CompPersonalizedBedroom comp = pawn.TryGetComp<CompPersonalizedBedroom>();
         foreach (Thing thing in comp.thingsInRoomCache)
         {
-            if (thing is Building building && building.GetStatValue(StatDefOf.Beauty) >= def.minimumBeauty)
+            if (thing is Building building && building.GetStatValue(StatDefOf.Beauty) >= def.minimumValue)
             {
                 isMet = true;
                 break;

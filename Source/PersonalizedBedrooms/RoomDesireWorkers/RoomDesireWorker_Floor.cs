@@ -12,7 +12,7 @@ public class RoomDesireWorker_Floor : RoomDesireWorker
     public override bool IsMet(Pawn pawn, Room room)
     {
         HashSet<TerrainDef> satisfyingTerrains = Def.terrainDefSet;
-        int cellsPercentageNeeded = Def.minimumQuantity;
+        int cellsPercentageNeeded = Def.minimumValue;
         int cellsSatisfying = 0;
         int cellsTotal = 0;
         foreach (IntVec3 cell in room.Cells)

@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
+	
 	<nuff.PersonalizedBedrooms.RoomDesireDef Abstract="True" Name="DesireBeautyMaxBase">
 		<workerClass>nuff.PersonalizedBedrooms.RoomDesireWorker_BeautyMax</workerClass>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>

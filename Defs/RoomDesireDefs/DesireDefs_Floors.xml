@@ -1,9 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
+	
 	<nuff.PersonalizedBedrooms.RoomDesireDef_Floor Abstract="True" Name="NPB_DesireFloorBase">
 		<workerClass>nuff.PersonalizedBedrooms.RoomDesireWorker_Floor</workerClass>
-		<!-- worker uses minimumQuantity as the minimum % of cells in the room -->
-		<minimumQuantity>50</minimumQuantity>
+		<!-- worker uses minimumValue as the minimum % of cells in the room -->
+		<minimumValue>50</minimumValue>
 	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
 
 	<!-- TIER ZERO -->
@@ -15,7 +16,7 @@
 		<satisfyingTerrainDefs>
 			<li>StrawMatting</li>
 		</satisfyingTerrainDefs>
-		<minimumQuantity>100</minimumQuantity>
+		<minimumValue>100</minimumValue>
 	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
 
 	<!-- TIER ONE -->
@@ -141,4 +142,5 @@
 		</satisfyingTerrainDefs>
 		<upgradesFrom>NPB_SilverFloor</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
+
 </Defs>

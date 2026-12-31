@@ -14,7 +14,7 @@ public class RoomDesireWorker_Pets : RoomDesireWorker
     {
         CompPersonalizedBedroom comp = pawn.TryGetComp<CompPersonalizedBedroom>();
         List<Thing> thingsInRoom = comp.thingsInRoomCache;
-        int petsRequired = def.minimumQuantity;
+        int petsRequired = def.minimumValue;
         int petsFound = 0;
 
         for (int i = 0; i < thingsInRoom.Count; i++)
