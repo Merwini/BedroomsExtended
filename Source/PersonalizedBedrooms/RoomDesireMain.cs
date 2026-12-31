@@ -39,28 +39,6 @@ class RoomDesireMain
         }
     }
 
-    static void Sorttier(RoomDesire rd)
-    {
-        switch (rd.tier)
-        {
-            case 1:
-                desiresByTier[0].Add(rd);
-                break;
-            case 2:
-                desiresByTier[1].Add(rd);
-                break;
-            case 3:
-                desiresByTier[2].Add(rd);
-                break;
-            case 4:
-                desiresByTier[3].Add(rd);
-                break;
-            case 5:
-                desiresByTier[4].Add(rd);
-                break;
-        }
-    }
-
     static void FrontFillUpgrades()
     {
         for (int i = 0; i < desiresByTier.Count; i++)
