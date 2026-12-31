@@ -10,13 +10,12 @@ namespace nuff.PersonalizedBedrooms;
 
 public class RoomDesireWorker_Floor : RoomDesireWorker
 {
+    RoomDesireDef_Floor Def => def as RoomDesireDef_Floor;
+
     public override bool IsMet(Pawn pawn, Room room)
     {
-        if (def is not RoomDesireDef_Floor floorDef)
-            return false;
-
-        HashSet<TerrainDef> satisfyingTerrains = floorDef.terrainDefSet;
-        int cellsPercentageNeeded = floorDef.minimumQuantity;
+        HashSet<TerrainDef> satisfyingTerrains = Def.terrainDefSet;
+        int cellsPercentageNeeded = Def.minimumQuantity;
         int cellsSatisfying = 0;
         int cellsTotal = 0;
         foreach (IntVec3 cell in room.Cells)
@@ -34,7 +33,32 @@ public class RoomDesireWorker_Floor : RoomDesireWorker
     public override bool CompatibleWith(RoomDesireDef other)
     {
         return other is not RoomDesireDef_Floor
-            || def.allUpgradesFrom.Contains(other)
-            || def.allUpgradesTo.Contains(other);
+            || Def.allUpgradesFrom.Contains(other)
+            || Def.allUpgradesTo.Contains(other);
+    }
+
+    public override void PrePopulate()
+    {
+        foreach (var item in Def.satisfyingTerrainDefs ?? [])
+        {
+            Def.terrainDefSet.Add(item);
+        }
+
+        foreach (var item in Def.satisfyingTerrainTemplateDefs ?? [])
+        {
+            List<TerrainDef> terrainsFromTemplate = DefDatabase<TerrainDef>.AllDefsListForReading.Where(t => t.defName.StartsWith(item.defName)).ToList();
+            if (!terrainsFromTemplate.NullOrEmpty())
+            {
+                Def.terrainDefSet.AddRange(terrainsFromTemplate);
+            }
+        }
+    }
+
+    public override void PostPopulate()
+    {
+        foreach (RoomDesireDef_Floor item in Def.allUpgradesTo ?? [])
+        {
+            Def.terrainDefSet.UnionWith(item.terrainDefSet);
+        }
     }
 }

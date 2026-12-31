@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UnityEngine.Experimental.Rendering;
 using Verse;
 
 namespace nuff.PersonalizedBedrooms;
 
 [StaticConstructorOnStartup]
-class RoomDesireMain
+public class RoomDesireMain
 {
     internal static Dictionary<int, List<RoomDesireDef>> desireTierDictionary = new();
     internal static List<RoomDesireDef> desiresSortedByTier = new(); // starting at 0
@@ -16,9 +17,11 @@ class RoomDesireMain
 
     static RoomDesireMain()
     {
+        PrePopulateDesires();
         PopulateTierDictionary();
         PopulateSortedDesireList();
         PopulateDesireUpgrades();
+        PostPopulateDesires();
     }
 
     static void PopulateTierDictionary()
@@ -63,6 +66,22 @@ class RoomDesireMain
                 other.allUpgradesTo.Add(rdd);
                 other = other.upgradesFrom;
             }
+        }
+    }
+
+    static void PrePopulateDesires()
+    {
+        foreach (var rdd in DefDatabase<RoomDesireDef>.AllDefs)
+        {
+            rdd.Worker.PrePopulate();
+        }
+    }
+
+    static void PostPopulateDesires()
+    {
+        foreach (var rdd in DefDatabase<RoomDesireDef>.AllDefs)
+        {
+            rdd.Worker.PostPopulate();
         }
     }
 }

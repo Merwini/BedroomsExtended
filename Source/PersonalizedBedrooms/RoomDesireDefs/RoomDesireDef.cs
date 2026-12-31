@@ -11,7 +11,6 @@ namespace nuff.PersonalizedBedrooms;
 
 public class RoomDesireDef : Def
 {
-    // defined in def
     public Type workerClass;
     private RoomDesireWorker workerInt;
     public RoomDesireWorker Worker
@@ -55,6 +54,9 @@ public class RoomDesireDef : Def
             yield return "Missing workerClass."; 
         else if (!workerClass.IsSubclassOf(typeof(RoomDesireWorker)))
             yield return "Invalid workerClass.";
+
+        if (upgradesFrom.GetType() != this.GetType())
+            yield return "Upgrades from RoomDesireDef of a different type.";
 
         if (upgradesFrom != null && upgradesFrom.tier >= tier)
             yield return "Upgrades from RoomDesireDef of same or higher tier";

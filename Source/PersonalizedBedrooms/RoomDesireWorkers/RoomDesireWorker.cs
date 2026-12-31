@@ -17,4 +17,14 @@ public abstract class RoomDesireWorker
     {
         return true;
     }
+
+    public virtual void PrePopulate()
+    {
+        return;
+    }
+
+    public virtual void PostPopulate()
+    {
+        return;
+    }
 }
