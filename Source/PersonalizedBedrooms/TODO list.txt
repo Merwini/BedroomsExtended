@@ -2,7 +2,7 @@
 Subclass RoomDesireDefs so they only have the fields relevant to their workers
 	- This makes it easier to extend (I wish people would make add-ons for my mods :( )
 	- When generating desires, start with ones related to traits, genes, etc.
-
+	- When potentially generating a desire, check CompatibileWith each existing, and for each existing check CompatibleWith proposed
 OLD TODO:
 
 Make RoomDesireSet save and load ref to pawn, or at least set pawn = parent as Pawn

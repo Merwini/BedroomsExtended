@@ -30,4 +30,11 @@ public class RoomDesireWorker_Floor : RoomDesireWorker
         }
         return ((float)cellsSatisfying / (float)cellsTotal) >= ((float)cellsPercentageNeeded / 100);
     }
+
+    public override bool CompatibleWith(RoomDesireDef other)
+    {
+        return other is not RoomDesireDef_Floor
+            || def.allUpgradesFrom.Contains(other)
+            || def.allUpgradesTo.Contains(other);
+    }
 }

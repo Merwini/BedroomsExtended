@@ -7,11 +7,14 @@ using Verse;
 
 namespace nuff.PersonalizedBedrooms;
 
-    public abstract class RoomDesireWorker
+public abstract class RoomDesireWorker
+{
+    public RoomDesireDef def;
+
+    public abstract bool IsMet(Pawn pawn, Room room);
+
+    public virtual bool CompatibleWith(RoomDesireDef other)
     {
-        public RoomDesireDef def;
-
-        public abstract bool IsMet(Pawn pawn, Room room);
-
-        public abstract bool CompatibleWith(RoomDesireDef def, RoomDesireDef other);
+        return true;
     }
+}
