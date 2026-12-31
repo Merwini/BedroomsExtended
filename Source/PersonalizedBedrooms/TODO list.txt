@@ -4,6 +4,7 @@
 - When generating desires, start with ones related to traits, genes, etc.
 - When potentially generating a desire, check CompatibileWith each existing, and for each existing check CompatibleWith proposed
 - Royalty fine floor defs
+- Double check balance on BeautyMax values
 
 
 

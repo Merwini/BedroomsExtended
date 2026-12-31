@@ -1,48 +1,48 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-	
+
 	<nuff.PersonalizedBedrooms.RoomDesireDef Abstract="True" Name="DesireBeautyMaxBase">
 		<workerClass>nuff.PersonalizedBedrooms.RoomDesireWorker_BeautyMax</workerClass>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireBeautyMaxBase">
-		<defName>npb_beautymax_tierone</defName>
+		<defName>NPB_BeautyMax_TierOne</defName>
 		<label>something with beauty 50+</label>
 		<description>I want something in my room with a beauty score of at least 50.</description>
 		<tier>1</tier>
-		<minimumQuantity>50</minimumQuantity>
+		<minimumValue>50</minimumValue>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireBeautyMaxBase">
-		<defName>npb_beautymax_tiertwo</defName>
+		<defName>NPB_BeautyMax_TierTwo</defName>
 		<label>something with beauty 100+</label>
 		<description>I want something in my room with a beauty score of at least 100.</description>
 		<tier>2</tier>
-		<minimumQuantity>100</minimumQuantity>
+		<minimumValue>100</minimumValue>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireBeautyMaxBase">
-		<defName>npb_beautymax_tierthree</defName>
+		<defName>NPB_BeautyMax_TierThree</defName>
 		<label>something with beauty score 600+</label>
 		<description>I want something in my room with a beauty score of at least 600.</description>
 		<tier>3</tier>
-		<minimumQuantity>600</minimumQuantity>
+		<minimumValue>600</minimumValue>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireBeautyMaxBase">
-		<defName>npb_beautymax_tierfour</defName>
+		<defName>NPB_BeautyMax_TierFour</defName>
 		<label>something with beauty score 1600+</label>
 		<description>I want something in my room with a beauty score of at least 1600.</description>
 		<tier>4</tier>
-		<minimumQuantity>1600</minimumQuantity>
+		<minimumValue>1600</minimumValue>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireBeautyMaxBase">
-		<defName>npb_beautymax_tierfive</defName>
+		<defName>NPB_BeautyMax_TierFive</defName>
 		<label>something with beauty score 3000+</label>
 		<description>I want something in my room with a beauty score of at least 3000.</description>
 		<tier>5</tier>
-		<minimumQuantity>3000</minimumQuantity>
+		<minimumValue>3000</minimumValue>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 			   
 	
