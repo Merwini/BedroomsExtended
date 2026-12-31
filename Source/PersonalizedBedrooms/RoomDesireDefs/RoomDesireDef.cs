@@ -11,6 +11,7 @@ namespace nuff.PersonalizedBedrooms;
 
 public class RoomDesireDef : Def
 {
+    // defined in def
     public Type workerClass;
     private RoomDesireWorker workerInt;
     public RoomDesireWorker Worker
@@ -29,7 +30,9 @@ public class RoomDesireDef : Def
     
     public int tier = -1;
 
-    public List<RoomDesireDef> upgradesFrom;
+    public RoomDesireDef upgradesFrom;
+    public HashSet<RoomDesireDef> allUpgradesFrom = new(); // not defined in xml
+    public HashSet<RoomDesireDef> allUpgradesTo = new(); // not defined in xml
 
     public List<RoomDesireDef> incompatibleWith = new List<RoomDesireDef>();
 
@@ -51,9 +54,11 @@ public class RoomDesireDef : Def
             yield return error;
 
         if (workerClass == null)
-            yield return "Missing workerClass.";
-            
+            yield return "Missing workerClass."; 
         else if (!workerClass.IsSubclassOf(typeof(RoomDesireWorker)))
             yield return "Invalid workerClass.";
+
+        if (upgradesFrom != null && upgradesFrom.tier >= tier)
+            yield return "Upgrades from RoomDesireDef of same or higher tier";
     }
 }

@@ -17,7 +17,8 @@ class RoomDesireMain
     static RoomDesireMain()
     {
         PopulateTierDictionary();
-        CreateSortedDesireList();
+        PopulateSortedDesireList();
+        PopulateDesireUpgrades();
         
         FrontFillUpgrades();
         FillIncompatibilities();
@@ -42,7 +43,7 @@ class RoomDesireMain
         }
     }
 
-    static void CreateSortedDesireList()
+    static void PopulateSortedDesireList()
     {
         for (int i = 0; i <= highestTier; i++)
         {
@@ -50,6 +51,20 @@ class RoomDesireMain
             if (!list.NullOrEmpty())
             {
                 desiresSortedByTier.AddRange(list);
+            }
+        }
+    }
+
+    static void PopulateDesireUpgrades()
+    {
+        for (int i = desiresSortedByTier.Count - 1; i >= 0; i--)
+        {
+            var rdd = desiresSortedByTier[i];
+            var other = rdd.upgradesFrom;
+            while (other != null && other != rdd && rdd.allUpgradesFrom.Add(other))
+            {
+                other.allUpgradesTo.Add(rdd);
+                other = other.upgradesFrom;
             }
         }
     }
