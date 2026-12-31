@@ -1,0 +1,15 @@
+<Defs>
+
+    <nuff.PersonalizedBedrooms.RoomDesireDef_Floor ParentName="DesireFloorBaseThree">
+        <defName>NPB_BioferriteFloor</defName>
+        <label>bioferrite plate</label>
+        <description>I want most of my floor to be made from bioferrite plate.</description>
+		<satisfyingTerrainDefs>
+			<li>BioferritePlate</li>
+		</satisfyingTerrainDefs>
+		<upgradesFrom>
+			<li>NPB_MetalFloor</li>
+		</upgradesFrom>
+    </nuff.PersonalizedBedrooms.RoomDesireDef_Floor>
+
+</Defs>
