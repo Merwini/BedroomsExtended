@@ -1,38 +1,48 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
+
 	<nuff.PersonalizedBedrooms.RoomDesireDef Abstract="True" Name="DesirePetsBase">
 		<workerClass>nuff.PersonalizedBedrooms.RoomDesireWorker_Pets</workerClass>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesirePetsBase">
-		<defName>npb_roompets_tiertwo</defName>
+		<defName>NPB_RoomPets_TierOne</defName>
 		<label>a housepet</label>
-		<description>I want an animal that sleeps in my room, in a sleeping spot, pet bed, or pet box.</description>
-		<tier>2</tier>
-		<minimumQuantity>1</minimumQuantity>
+		<description>I want at least one animal that sleeps in my room, in a sleeping spot, pet bed, or pet box.</description>
+		<tier>1</tier>
+		<minimumValue>1</minimumValue>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesirePetsBase">
-		<defName>npb_roompets_tierthree</defName>
+		<defName>NPB_RoomPets_TierTwo</defName>
 		<label>two housepets</label>
-		<description>I want two animals that sleep in my room, in a sleeping spot, pet bed, or pet box.</description>
-		<tier>3</tier>
-		<minimumQuantity>2</minimumQuantity>
+		<description>I want at least two animals that sleep in my room, in sleeping spots, pet beds, or pet boxes.</description>
+		<tier>2</tier>
+		<minimumValue>2</minimumValue>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesirePetsBase">
-		<defName>npb_roompets_tierfour</defName>
+		<defName>NPB_RoomPets_TierThree</defName>
 		<label>three housepets</label>
-		<description>I want three animals that sleep in my room, in a sleeping spot, pet bed, or pet box.</description>
-		<tier>4</tier>
-		<minimumQuantity>3</minimumQuantity>
+		<description>I want at least three animals that sleep in my room, in sleeping spots, pet beds, or pet boxes.</description>
+		<tier>3</tier>
+		<minimumValue>3</minimumValue>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesirePetsBase">
-		<defName>npb_roompets_tierfive</defName>
+		<defName>NPB_RoomPets_TierFour</defName>
 		<label>four housepets</label>
-		<description>I want four animals that sleep in my room, in a sleeping spot, pet bed, or pet box.</description>
-		<tier>5</tier>
-		<minimumQuantity>4</minimumQuantity>
+		<description>I want at least four animals that sleep in my room, in sleeping spots, pet beds, or pet boxes.</description>
+		<tier>4</tier>
+		<minimumValue>4</minimumValue>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
+
+	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesirePetsBase">
+		<defName>NPB_RoomPets_TierFive</defName>
+		<label>five housepets</label>
+		<description>I want at least five animals that sleep in my room, in sleeping spots, pet beds, or pet boxes.</description>
+		<tier>5</tier>
+		<minimumValue>5</minimumValue>
+	</nuff.PersonalizedBedrooms.RoomDesireDef>
+
 </Defs>
