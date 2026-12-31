@@ -19,9 +19,6 @@ class RoomDesireMain
         PopulateTierDictionary();
         PopulateSortedDesireList();
         PopulateDesireUpgrades();
-        
-        FrontFillUpgrades();
-        FillIncompatibilities();
     }
 
     static void PopulateTierDictionary()
@@ -65,65 +62,6 @@ class RoomDesireMain
             {
                 other.allUpgradesTo.Add(rdd);
                 other = other.upgradesFrom;
-            }
-        }
-    }
-
-    static void FrontFillUpgrades()
-    {
-        for (int i = 0; i < desiresByTier.Count; i++)
-        {
-            foreach (RoomDesire rd in desiresByTier[i])
-            {
-                List<RoomDesireDef> rddList = rd.def.upgradesFrom;
-                if (rddList?.Count > 0)
-                {
-                    // Create a separate collection to store the items to add to upgradesFrom
-                    HashSet<RoomDesire> upgradesToAdd = new HashSet<RoomDesire>();
-                    for (int j = 0; j < rddList.Count; j++)
-                    {
-                        upgradesToAdd.Add(desiresDictionary.TryGetValue(rddList[j]));
-                    }
-
-                    // Add the items from upgradesToAdd to the upgradesFrom set
-                    foreach (RoomDesire rd2 in upgradesToAdd)
-                    {
-                        rd.upgradesFrom.Add(rd2);
-                    }
-
-                    // After adding the immediate upgrades, add all upgrades from the upgradesFrom sets of those upgrades
-                    foreach (RoomDesire rd2 in upgradesToAdd)
-                    {
-                        rd.upgradesFrom.UnionWith(rd2.upgradesFrom);
-                    }
-                }
-            }
-        }
-    }
-
-    static void FillIncompatibilities()
-    {
-        //make sure incompatibilities are reciprocal
-        foreach (RoomDesire rd in desiresDictionary.Values)
-        {
-            foreach (RoomDesire rd2 in rd.incompatibleWith)
-            {
-                rd2.incompatibleWith.Add(rd);
-            }
-        }
-
-        //make all floors incompatible with each other, unless they upgrade to or from each other
-        foreach (RoomDesire desireA in terrainDesires)
-        {
-            foreach (RoomDesire desireB in terrainDesires)
-            {
-                // Skip if either contains the other in upgradesFrom
-                if (desireA.upgradesFrom.Contains(desireB) || desireB.upgradesFrom.Contains(desireA))
-                    continue;
-
-                // Add each other to incompatibleWith
-                desireA.incompatibleWith.Add(desireB);
-                desireB.incompatibleWith.Add(desireA);
             }
         }
     }

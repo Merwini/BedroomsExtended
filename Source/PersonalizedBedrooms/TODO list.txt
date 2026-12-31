@@ -1,8 +1,7 @@
 ﻿NEW TODO (2027)
 Subclass RoomDesireDefs so they only have the fields relevant to their workers
 	- This makes it easier to extend (I wish people would make add-ons for my mods :( )
-	- Make incompatibleWith target the classes, instead of listing defNames
-	- 
+	- When generating desires, start with ones related to traits, genes, etc.
 
 OLD TODO:
 

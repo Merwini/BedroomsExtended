@@ -12,4 +12,6 @@ namespace nuff.PersonalizedBedrooms;
         public RoomDesireDef def;
 
         public abstract bool IsMet(Pawn pawn, Room room);
+
+        public abstract bool CompatibleWith(RoomDesireDef def, RoomDesireDef other);
     }

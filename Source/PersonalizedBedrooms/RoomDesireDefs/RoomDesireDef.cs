@@ -34,8 +34,6 @@ public class RoomDesireDef : Def
     public HashSet<RoomDesireDef> allUpgradesFrom = new(); // not defined in xml
     public HashSet<RoomDesireDef> allUpgradesTo = new(); // not defined in xml
 
-    public List<RoomDesireDef> incompatibleWith = new List<RoomDesireDef>();
-
     public List<ThingRequirement> thingRequirements;
 
     public QualityCategory minimumQuality = QualityCategory.Awful;
