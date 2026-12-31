@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using Verse;
 using RimWorld;
 
@@ -10,19 +6,19 @@ namespace nuff.PersonalizedBedrooms;
 
 public class RoomDesireWorker_Quality : RoomDesireWorker
 {
+    RoomDesireDef_Quality Def => def as RoomDesireDef_Quality;
+
     public override bool IsMet(Pawn pawn, Room room)
     {
         CompPersonalizedBedroom comp = pawn.TryGetComp<CompPersonalizedBedroom>();
         List<Thing> thingsInRoom = comp.thingsInRoomCache;
-        QualityCategory minimumQuality = def.minimumQuality;
+        QualityCategory minimumQuality = Def.minimumQuality;
         for (int i = 0; i < thingsInRoom.Count; i++)
         {
-            if (thingsInRoom[i].TryGetComp<CompQuality>() is CompQuality compQuality)
+            Thing thing = thingsInRoom[i];
+            if (thing is Building && thing.TryGetComp<CompQuality>() is CompQuality compQuality && compQuality.Quality < minimumQuality)
             {
-                if (compQuality.Quality < minimumQuality)
-                {
-                    return false;
-                }
+                return false;
             }
         }
         return true;

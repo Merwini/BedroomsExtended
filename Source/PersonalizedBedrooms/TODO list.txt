@@ -6,7 +6,7 @@
 - Royalty fine floor defs
 - Double check balance on BeautyMax values
 - Double check balance on pet quantities
-
+- Rewrite all desire descriptions
 
 
 OLD TODO:

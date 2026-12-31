@@ -35,8 +35,6 @@ public class RoomDesireDef : Def
 
     public List<ThingRequirement> thingRequirements;
 
-    public QualityCategory minimumQuality = QualityCategory.Awful;
-
     public int minimumValue;
 
     public List<TraitDef> associatedTraits;
