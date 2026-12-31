@@ -11,16 +11,19 @@ namespace nuff.PersonalizedBedrooms;
 class RoomDesireMain
 {
     internal static Dictionary<int, List<RoomDesireDef>> desireTierDictionary = new();
+    internal static List<RoomDesireDef> desiresSortedByTier = new(); // starting at 0
     internal static int highestTier = 1;
 
     static RoomDesireMain()
     {
-        SortDesiresByTier();
+        PopulateTierDictionary();
+        CreateSortedDesireList();
+        
         FrontFillUpgrades();
         FillIncompatibilities();
     }
 
-    static void SortDesiresByTier()
+    static void PopulateTierDictionary()
     {
         foreach (var rdd in DefDatabase<RoomDesireDef>.AllDefs)
         {
@@ -35,6 +38,18 @@ class RoomDesireMain
             if (tier > highestTier)
             {
                 highestTier = tier;
+            }
+        }
+    }
+
+    static void CreateSortedDesireList()
+    {
+        for (int i = 0; i <= highestTier; i++)
+        {
+            desireTierDictionary.TryGetValue(i, out var list);
+            if (!list.NullOrEmpty())
+            {
+                desiresSortedByTier.AddRange(list);
             }
         }
     }

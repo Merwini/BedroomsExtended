@@ -27,7 +27,7 @@ public class RoomDesireDef : Def
         }
     }
     
-    public int tier = 1;
+    public int tier = -1;
 
     public List<RoomDesireDef> upgradesFrom;
 
