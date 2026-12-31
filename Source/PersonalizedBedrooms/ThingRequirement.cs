@@ -1,23 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using Verse;
 using RimWorld;
 
-namespace nuff.PersonalizedBedrooms
+namespace nuff.PersonalizedBedrooms;
+
+public class ThingRequirement
 {
-    public class ThingRequirement
-    {
-        public List<ThingDef> satisfyingThings;
+    public string tag;
 
-        public HashSet<ThingDef> satisfyingThingsExpanded = new HashSet<ThingDef>();
+    public List<ThingDef> satisfyingThings = new();
 
-        public List<string> satisfyingTags;
+    public HashSet<ThingDef> allSatisfyingThings = new();
 
-        public int quantityNeeded = 1;
+    public int quantityNeeded = 1;
 
-        public QualityCategory minimumQuality = QualityCategory.Awful;
-    }
+    public QualityCategory minimumQuality = QualityCategory.Awful;
 }

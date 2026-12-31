@@ -27,6 +27,7 @@ namespace nuff.PersonalizedBedrooms
 
         private HashSet<Trait> traitCacheSet;
         internal List<Thing> thingsInRoomCache;
+        //TODO add a property to access thingsInRoomCache
 
         private List<List<RoomDesire>> roomDesireListList = new List<List<RoomDesire>>
         {

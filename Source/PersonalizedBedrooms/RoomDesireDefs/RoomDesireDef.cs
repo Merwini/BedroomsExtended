@@ -33,8 +33,6 @@ public class RoomDesireDef : Def
     public HashSet<RoomDesireDef> allUpgradesFrom = new(); // not defined in xml
     public HashSet<RoomDesireDef> allUpgradesTo = new(); // not defined in xml
 
-    public List<ThingRequirement> thingRequirements;
-
     public int minimumValue;
 
     public List<TraitDef> associatedTraits;
@@ -53,7 +51,7 @@ public class RoomDesireDef : Def
         else if (!workerClass.IsSubclassOf(typeof(RoomDesireWorker)))
             yield return "Invalid workerClass.";
 
-        if (upgradesFrom.GetType() != this.GetType())
+        if (upgradesFrom != null && upgradesFrom.GetType() != this.GetType())
             yield return "Upgrades from RoomDesireDef of a different type.";
 
         if (upgradesFrom != null && upgradesFrom.tier >= tier)

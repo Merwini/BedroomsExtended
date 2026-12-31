@@ -17,6 +17,7 @@ public class RoomDesireMain
 
     static RoomDesireMain()
     {
+        // TODO add a timer and stringbuilder, log each step here
         PrePopulateDesires();
         PopulateTierDictionary();
         PopulateSortedDesireList();

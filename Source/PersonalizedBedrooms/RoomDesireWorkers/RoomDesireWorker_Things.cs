@@ -1,76 +1,105 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Verse;
 using RimWorld;
+using RimWorld.BaseGen;
 
 namespace nuff.PersonalizedBedrooms;
 
-class RoomDesireWorker_Things : RoomDesireWorker
+public class RoomDesireWorker_Things : RoomDesireWorker
 {
+    RoomDesireDef_Things Def => def as RoomDesireDef_Things;
+
     public override bool IsMet(Pawn pawn, Room room)
     {
         CompPersonalizedBedroom comp = pawn.TryGetComp<CompPersonalizedBedroom>();
         List<Thing> thingsInRoom = comp.thingsInRoomCache;
-        List<ThingRequirement> thingRequirements = parent.thingRequirements;
-        int requirementsTotal = thingRequirements.Count;
-        int requirementsMet = 0;
-        for (int i = 0; i < requirementsTotal; i++)
+        List<ThingRequirement> thingRequirements = Def.thingRequirements;
+        var dict = CreateThingRequirementCountdownDictionary(thingRequirements);
+        for (int i = 0; i < thingsInRoom.Count; i++)
         {
-            ThingRequirement tr = thingRequirements[i];
-            bool tagMode = tr.satisfyingThingsExpanded.EnumerableNullOrEmpty<ThingDef>();
-            int quantityNeeded = tr.quantityNeeded;
-            int quantityFound = 0;
-            QualityCategory minimumQuality = tr.minimumQuality;
-            for (int j = 0; j < thingsInRoom.Count; j++)
+            Thing thing = thingsInRoom[i];
+            if (Def.thingDefsToRequirements.TryGetValue(thing.def, out var thingRequirement)
+                && dict.TryGetValue(thingRequirement, out var neededRemaining)
+                && (thing.TryGetComp<CompQuality>() is not CompQuality compQuality
+                    || compQuality.Quality >= thingRequirement.minimumQuality))
             {
-                Thing thing = thingsInRoom[j];
-                if (!tagMode)
+                if (neededRemaining <= 1)
                 {
-                    if (tr.satisfyingThingsExpanded.Contains(thing.def))
-                    {
-                        if (thing.TryGetComp<CompQuality>() is CompQuality compQuality)
-                        {
-                            if (compQuality.Quality >= minimumQuality)
-                            {
-                                quantityFound++;
-                            }
-                        }
-                        else
-                        {
-                            quantityFound++;
-                        }
-                    }
+                    dict.Remove(thingRequirement);
+
+                    if (dict.Count == 0)
+                        return true;
                 }
                 else
                 {
-                    List<string> thingTags = thing.def.tradeTags;
-                    for (int k = 0; k < thingTags.Count; k++)
-                    {
-                        if (tr.satisfyingTags.Contains(thingTags[k]))
-                        {
-                            if (thing.TryGetComp<CompQuality>() is CompQuality compQuality)
-                            {
-                                if (compQuality.Quality >= minimumQuality)
-                                {
-                                    quantityFound++;
-                                }
-                            }
-                            else
-                            {
-                                quantityFound++;
-                            }
-                        }
-                    }
+                    dict[thingRequirement] = neededRemaining - 1;
                 }
             }
-            if (quantityFound >= quantityNeeded)
+        }
+        return dict.Count == 0;
+    }
+
+    public override void PrePopulate()
+    {
+        List<ThingRequirement> list = Def.thingRequirements;
+        for (int i = 0; i < list.Count; i++)
+        {
+            ThingRequirement tr = list[i];
+            tr.allSatisfyingThings.AddRange(tr.satisfyingThings);
+        }
+    }
+
+    public override void PostPopulate()
+    {
+        BackfillSatisfyingThings();
+        PopulateDictionary();
+    }
+
+    // Combines satisfyingThings for upgraded versions of RoomDesireDef, matching via tag on the ThingRequirement
+    private void BackfillSatisfyingThings()
+    {
+        List<ThingRequirement> thingRequirements = Def.thingRequirements;
+        foreach (var tr in thingRequirements)
+        {
+            string tag = tr.tag;
+            if (tag == null)
+                continue;
+
+            foreach (RoomDesireDef_Things item in Def.allUpgradesTo ?? [])
             {
-                requirementsMet++;
+                ThingRequirement other = item.thingRequirements.FirstOrDefault(x => x.tag != null && x.tag.EqualsIgnoreCase(tag));
+                if (other != null)
+                {
+                    tr.allSatisfyingThings.UnionWith(other.allSatisfyingThings);
+                }
             }
         }
-        return requirementsMet == requirementsTotal;
     }
+
+    private void PopulateDictionary()
+    {
+        foreach (var tr in Def.thingRequirements)
+        {
+            foreach (var td in tr.allSatisfyingThings)
+            {
+                Def.thingDefsToRequirements[td] = tr;
+            }
+        }
+
+        // TODO theoretically possible to include the same ThingDef in multiple ThingRequirements
+        // if it is added by inheriting it from ones it upgradesTo that have it under a differently tagged ThingRequirement
+    }
+
+    private Dictionary<ThingRequirement, int> CreateThingRequirementCountdownDictionary(List<ThingRequirement> list)
+    {
+        Dictionary<ThingRequirement, int> dict = new();
+        foreach (var tr in list)
+        {
+            dict[tr] = tr.quantityNeeded;
+        }
+
+        return dict;
+    } 
 }
