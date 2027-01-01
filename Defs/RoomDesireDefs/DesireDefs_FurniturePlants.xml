@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 	
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFurnitureComboBase">
-		<defName>npb_plantpot_tierone</defName>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Things ParentName="DesireFurnitureComboBase">
+		<defName>NPB_Furniture_PlantPot_TierOne</defName>
 		<label>one plant pot</label>
 		<description>I want my own houseplant, doesn't matter what kind.</description>
 		<tier>1</tier>
@@ -10,14 +10,15 @@
 			<li>
 				<satisfyingThings>
 					<li>PlantPot</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">PlantPot_Bonsai</li>
 				</satisfyingThings>
 				<quantityNeeded>1</quantityNeeded>
 			</li>
 		</thingRequirements>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Things>
 
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFurnitureComboBase">
-		<defName>npb_plantpot_tiertwo</defName>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Things ParentName="DesireFurnitureComboBase">
+		<defName>NPB_Furniture_PlantPot_TierTwo</defName>
 		<label>two plant pots</label>
 		<description>I want two houseplants.</description>
 		<tier>2</tier>
@@ -25,14 +26,15 @@
 			<li>
 				<satisfyingThings>
 					<li>PlantPot</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">PlantPot_Bonsai</li>
 				</satisfyingThings>
 				<quantityNeeded>2</quantityNeeded>
 			</li>
 		</thingRequirements>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Things>
 
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFurnitureComboBase">
-		<defName>npb_plantpot_tierthree</defName>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Things ParentName="DesireFurnitureComboBase">
+		<defName>NPB_Furniture_PlantPot_TierThree</defName>
 		<label>four plant pots</label>
 		<description>I want four houseplants.</description>
 		<tier>3</tier>
@@ -40,14 +42,15 @@
 			<li>
 				<satisfyingThings>
 					<li>PlantPot</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">PlantPot_Bonsai</li>
 				</satisfyingThings>
 				<quantityNeeded>4</quantityNeeded>
 			</li>
 		</thingRequirements>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Things>
 
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFurnitureComboBase">
-		<defName>npb_plantpot_tierfour</defName>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Things ParentName="DesireFurnitureComboBase">
+		<defName>NPB_Furniture_PlantPot_TierFour</defName>
 		<label>six plant pots</label>
 		<description>I want six houseplants.</description>
 		<tier>4</tier>
@@ -55,14 +58,15 @@
 			<li>
 				<satisfyingThings>
 					<li>PlantPot</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">PlantPot_Bonsai</li>
 				</satisfyingThings>
 				<quantityNeeded>6</quantityNeeded>
 			</li>
 		</thingRequirements>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Things>
 
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFurnitureComboBase">
-		<defName>npb_plantpot_tierfive</defName>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Things ParentName="DesireFurnitureComboBase">
+		<defName>NPB_Furniture_PlantPot_TierFive</defName>
 		<label>eight plant pots</label>
 		<description>I want eight houseplants.</description>
 		<tier>5</tier>
@@ -70,9 +74,11 @@
 			<li>
 				<satisfyingThings>
 					<li>PlantPot</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">PlantPot_Bonsai</li>
 				</satisfyingThings>
 				<quantityNeeded>8</quantityNeeded>
 			</li>
 		</thingRequirements>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Things>
+
 </Defs>

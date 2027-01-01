@@ -12,7 +12,7 @@ public class RoomDesireWorker_Floor : RoomDesireWorker
     public override bool IsMet(Pawn pawn, Room room)
     {
         HashSet<TerrainDef> satisfyingTerrains = Def.terrainDefSet;
-        int cellsPercentageNeeded = Def.minimumValue;
+        float cellsPercentageNeeded = Def.minimumValue / 100f;
         int cellsSatisfying = 0;
         int cellsTotal = 0;
         foreach (IntVec3 cell in room.Cells)
@@ -24,7 +24,7 @@ public class RoomDesireWorker_Floor : RoomDesireWorker
                 cellsSatisfying++;
             }
         }
-        return ((float)cellsSatisfying / (float)cellsTotal) >= ((float)cellsPercentageNeeded / 100);
+        return ((float)cellsSatisfying / cellsTotal) >= cellsPercentageNeeded;
     }
 
     public override bool CompatibleWith(RoomDesireDef other)
@@ -36,6 +36,18 @@ public class RoomDesireWorker_Floor : RoomDesireWorker
 
     public override void PrePopulate()
     {
+        if (Def.acceptAnyFloor)
+        {
+            foreach (var terrain in DefDatabase<TerrainDef>.AllDefs)
+            {
+                if (terrain.IsFloor)
+                {
+                    Def.terrainDefSet.Add(terrain);
+                }
+            }
+            return;
+        }
+
         foreach (var item in Def.satisfyingTerrainDefs ?? [])
         {
             Def.terrainDefSet.Add(item);
@@ -43,7 +55,7 @@ public class RoomDesireWorker_Floor : RoomDesireWorker
 
         foreach (var item in Def.satisfyingTerrainTemplateDefs ?? [])
         {
-            List<TerrainDef> terrainsFromTemplate = DefDatabase<TerrainDef>.AllDefsListForReading.Where(t => t.defName.StartsWith(item.defName)).ToList();
+            List<TerrainDef> terrainsFromTemplate = DefDatabase<TerrainDef>.AllDefsListForReading.Where(t => t.defName.StartsWith(item)).ToList();
             if (!terrainsFromTemplate.NullOrEmpty())
             {
                 Def.terrainDefSet.AddRange(terrainsFromTemplate);

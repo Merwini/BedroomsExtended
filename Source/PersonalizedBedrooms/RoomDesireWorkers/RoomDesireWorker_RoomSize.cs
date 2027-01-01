@@ -9,6 +9,6 @@ class RoomDesireWorker_RoomSize : RoomDesireWorker
     {
         float score = room.GetStat(RoomStatDefOf.Space);
 
-        return score >= RoomStatDefOf.Space.scoreStages[def.tier].minScore;
+        return score >= RoomStatDefOf.Space.scoreStages[def.tier + 1].minScore;
     }
 }

@@ -1,9 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFurnitureComboBase">
-		<defName>npb_bedroomcombo_tierone</defName>
+
+	<!-- Not currently any point to do any of these as upgradesFrom each other -->
+
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Things ParentName="DesireFurnitureComboBase">
+		<defName>NPB_Furniture_BedLinks_EndTable</defName>
 		<label>an endtable</label>
-		<description>I want an endtable to put my stuff on. Material and quality don't matter.</description>
+		<description>I want an end table to put my stuff on. Material and quality don't matter.</description>
 		<tier>1</tier>
 		<thingRequirements>
 			<li>
@@ -12,10 +15,24 @@
 				</satisfyingThings>
 			</li>
 		</thingRequirements>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Things>
 
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFurnitureComboBase">
-		<defName>npb_bedroomcombo_tiertwo</defName>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Things ParentName="DesireFurnitureComboBase">
+		<defName>NPB_Furniture_BedLinks_Dresser</defName>
+		<label>a dresser</label>
+		<description>I want a dresser to put my clothes in. Material and quality don't matter.</description>
+		<tier>1</tier>
+		<thingRequirements>
+			<li>
+				<satisfyingThings>
+					<li>Dresser</li>
+				</satisfyingThings>
+			</li>
+		</thingRequirements>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Things>
+
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Things ParentName="DesireFurnitureComboBase">
+		<defName>NPB_Furniture_BedLinks_ComboOne</defName>
 		<label>an endtable and a dresser</label>
 		<description>I want an endtable and a dresser. Material and quality don't matter.</description>
 		<tier>2</tier>
@@ -31,12 +48,12 @@
 				</satisfyingThings>
 			</li>
 		</thingRequirements>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Things>
 
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFurnitureComboBase">
-		<defName>npb_bedroomcombo_tierthree</defName>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Things ParentName="DesireFurnitureComboBase">
+		<defName>NPB_Furniture_BedLinks_ComboTwo</defName>
 		<label>two endtables and two dressers</label>
-		<description>I want lots of furniture. Two endtables for my bed, and two dresser. Material and quality don't matter.</description>
+		<description>I want lots of furniture. Two end tables for my bed, and two dressers. Material and quality don't matter.</description>
 		<tier>3</tier>
 		<thingRequirements>
 			<li>
@@ -52,11 +69,11 @@
 				<quantityNeeded>2</quantityNeeded>
 			</li>
 		</thingRequirements>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Things>
 
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFurnitureComboBase">
-		<defName>npb_bedroomcombo_tierfour</defName>
-		<label>two endtables and two dressers, excellent quality or better</label>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Things ParentName="DesireFurnitureComboBase">
+		<defName>NPB_Furniture_BedLinks_ComboThree</defName>
+		<label>two end tables and two dressers, excellent quality or better</label>
 		<description>I want lots of furniture. Two endtables and two dressers. Material doesn't matter, but they need to be excellent quality or better.</description>
 		<tier>4</tier>
 		<thingRequirements>
@@ -75,12 +92,12 @@
 				<minimumQuality>Excellent</minimumQuality>
 			</li>
 		</thingRequirements>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Things>
 
-	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireFurnitureComboBase">
-		<defName>npb_bedroomcombo_tierfive</defName>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Things ParentName="DesireFurnitureComboBase">
+		<defName>NPB_Furniture_BedLinks_ComboFour</defName>
 		<label>two endtables and two dressers, masterwork quality or better</label>
-		<description>I want lots of furniture. Two endtables and two dressers. Material doesn't matter, but they need to be masterwork quality or better.</description>
+		<description>I want lots of furniture. Two end tables and two dressers. Material doesn't matter, but they need to be masterwork quality or better.</description>
 		<tier>5</tier>
 		<thingRequirements>
 			<li>
@@ -98,5 +115,6 @@
 				<minimumQuality>Masterwork</minimumQuality>
 			</li>
 		</thingRequirements>
-	</nuff.PersonalizedBedrooms.RoomDesireDef>
+	</nuff.PersonalizedBedrooms.RoomDesireDef_Things>
+	
 </Defs>

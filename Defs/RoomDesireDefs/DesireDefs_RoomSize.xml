@@ -6,38 +6,42 @@
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireRoomSizeBase">
-		<defName>NPB_RoomSizeAverage</defName>
+		<defName>NPB_RoomSize_Average</defName>
 		<label>room at least average-sized</label>
 		<description>I want my bedroom to be at least average-sized.</description>
 		<tier>1</tier>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 	
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireRoomSizeBase">
-		<defName>NPB_RoomSizeSpacious</defName>
+		<defName>NPB_RoomSize_Spacious</defName>
 		<label>room at least somewhat spacious</label>
 		<description>I want my bedroom to be at least somewhat spacious.</description>
 		<tier>2</tier>
+		<upgradesFrom>NPB_RoomSize_Average</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireRoomSizeBase">
-		<defName>NPB_RoomSizeQSpacious</defName>
+		<defName>NPB_RoomSize_QSpacious</defName>
 		<label>room at least quite spacious</label>
 		<description>I want my bedroom to be at least quite spacious.</description>
 		<tier>3</tier>
+		<upgradesFrom>NPB_RoomSize_Spacious</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireRoomSizeBase">
-		<defName>NPB_RoomSizeVSpacious</defName>
+		<defName>NPB_RoomSize_VSpacious</defName>
 		<label>room at least very spacious</label>
 		<description>I want my bedroom to be at least very spacious.</description>
 		<tier>4</tier>
+		<upgradesFrom>NPB_RoomSize_QSpacious</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireRoomSizeBase">
-		<defName>NPB_RoomSizeESpacious</defName>
+		<defName>NPB_RoomSize_ESpacious</defName>
 		<label>room at least extremely spacious</label>
 		<description>I want my bedroom to be extremely spacious.</description>
 		<tier>5</tier>
+		<upgradesFrom>NPB_RoomSize_VSpacious</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 	
 </Defs>

@@ -1,48 +1,52 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 	
-	<nuff.PersonalizedBedrooms.RoomDesireDef_Quality Abstract="True" Name="DesireRoomQualityBase">
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Quality Abstract="True" Name="DesireThingsQualityBase">
 		<workerClass>nuff.PersonalizedBedrooms.RoomDesireWorker_Quality</workerClass>
 	</nuff.PersonalizedBedrooms.RoomDesireDef_Quality>
 
-	<nuff.PersonalizedBedrooms.RoomDesireDef_Quality ParentName="DesireRoomQualityBase">
-		<defName>NPB_RoomQualityPoor</defName>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Quality ParentName="DesireThingsQualityBase">
+		<defName>NPB_ThingsQuality_Poor</defName>
 		<label>furniture in room is poor quality or better</label>
 		<description>If it has a quality, it had better not be awful.</description>
 		<tier>1</tier>
 		<minimumQuality>Poor</minimumQuality>
 	</nuff.PersonalizedBedrooms.RoomDesireDef_Quality>
 
-	<nuff.PersonalizedBedrooms.RoomDesireDef_Quality ParentName="DesireRoomQualityBase">
-		<defName>NPB_RoomQualityNormal</defName>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Quality ParentName="DesireThingsQualityBase">
+		<defName>NPB_ThingsQuality_Normal</defName>
 		<label>furniture in room is normal quality or better</label>
 		<description>If it has a quality, it has to be normal or better.</description>
 		<tier>2</tier>
 		<minimumQuality>Normal</minimumQuality>
+		<upgradesFrom>NPB_ThingsQuality_Poor</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef_Quality>
 
-	<nuff.PersonalizedBedrooms.RoomDesireDef_Quality ParentName="DesireRoomQualityBase">
-		<defName>NPB_RoomQualityGood</defName>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Quality ParentName="DesireThingsQualityBase">
+		<defName>NPB_ThingsQuality_Good</defName>
 		<label>furniture in room is good quality or better</label>
 		<description>If it has a quality, it has to be good or better.</description>
 		<tier>3</tier>
 		<minimumQuality>Good</minimumQuality>
+		<upgradesFrom>NPB_ThingsQuality_Normal</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef_Quality>
 
-	<nuff.PersonalizedBedrooms.RoomDesireDef_Quality ParentName="DesireRoomQualityBase">
-		<defName>NPB_RoomQualityExcellent</defName>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Quality ParentName="DesireThingsQualityBase">
+		<defName>NPB_ThingsQuality_Excellent</defName>
 		<label>furniture in room is excellent quality or better</label>
 		<description>If it has a quality, it has to be excellent or better.</description>
 		<tier>4</tier>
 		<minimumQuality>Excellent</minimumQuality>
+		<upgradesFrom>NPB_ThingsQuality_Good</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef_Quality>
 
-	<nuff.PersonalizedBedrooms.RoomDesireDef_Quality ParentName="DesireRoomQualityBase">
-		<defName>NPB_RoomQualityMasterwork</defName>
+	<nuff.PersonalizedBedrooms.RoomDesireDef_Quality ParentName="DesireThingsQualityBase">
+		<defName>NPB_ThingsQuality_Masterwork</defName>
 		<label>furniture in room is masterwork quality or better</label>
 		<description>If it has a quality, it has to be masterwork or better.</description>
 		<tier>5</tier>
 		<minimumQuality>Masterwork</minimumQuality>
+		<upgradesFrom>NPB_ThingsQuality_Excellent</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef_Quality>
 
 </Defs>

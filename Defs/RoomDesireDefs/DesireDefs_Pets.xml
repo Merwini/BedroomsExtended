@@ -19,6 +19,7 @@
 		<description>I want at least two animals that sleep in my room, in sleeping spots, pet beds, or pet boxes.</description>
 		<tier>2</tier>
 		<minimumValue>2</minimumValue>
+		<upgradesFrom>NPB_RoomPets_TierOne</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesirePetsBase">
@@ -27,6 +28,7 @@
 		<description>I want at least three animals that sleep in my room, in sleeping spots, pet beds, or pet boxes.</description>
 		<tier>3</tier>
 		<minimumValue>3</minimumValue>
+		<upgradesFrom>NPB_RoomPets_TierTwo</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesirePetsBase">
@@ -35,6 +37,7 @@
 		<description>I want at least four animals that sleep in my room, in sleeping spots, pet beds, or pet boxes.</description>
 		<tier>4</tier>
 		<minimumValue>4</minimumValue>
+		<upgradesFrom>NPB_RoomPets_TierThree</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesirePetsBase">
@@ -43,6 +46,7 @@
 		<description>I want at least five animals that sleep in my room, in sleeping spots, pet beds, or pet boxes.</description>
 		<tier>5</tier>
 		<minimumValue>5</minimumValue>
+		<upgradesFrom>NPB_RoomPets_TierFour</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 </Defs>

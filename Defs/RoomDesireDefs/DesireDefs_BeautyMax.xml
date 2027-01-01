@@ -19,6 +19,7 @@
 		<description>I want something in my room with a beauty score of at least 100.</description>
 		<tier>2</tier>
 		<minimumValue>100</minimumValue>
+		<upgradesFrom>NPB_BeautyMax_TierOne</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireBeautyMaxBase">
@@ -27,6 +28,7 @@
 		<description>I want something in my room with a beauty score of at least 600.</description>
 		<tier>3</tier>
 		<minimumValue>600</minimumValue>
+		<upgradesFrom>NPB_BeautyMax_TierTwo</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireBeautyMaxBase">
@@ -35,6 +37,7 @@
 		<description>I want something in my room with a beauty score of at least 1600.</description>
 		<tier>4</tier>
 		<minimumValue>1600</minimumValue>
+		<upgradesFrom>NPB_BeautyMax_TierThree</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 
 	<nuff.PersonalizedBedrooms.RoomDesireDef ParentName="DesireBeautyMaxBase">
@@ -43,6 +46,7 @@
 		<description>I want something in my room with a beauty score of at least 3000.</description>
 		<tier>5</tier>
 		<minimumValue>3000</minimumValue>
+		<upgradesFrom>NPB_BeautyMax_TierFour</upgradesFrom>
 	</nuff.PersonalizedBedrooms.RoomDesireDef>
 			   
 	
