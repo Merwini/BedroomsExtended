@@ -1,6 +1,4 @@
-﻿using System.Linq;
-using Verse;
-using RimWorld;
+﻿using Verse;
 
 namespace nuff.PersonalizedBedrooms;
 
@@ -9,24 +7,15 @@ public class AddCompToHumanlikes
 {
     static AddCompToHumanlikes()
     {
-        for (int i = 0; i < DefDatabase<ThingDef>.AllDefsListForReading.Count; i++)
+        foreach (var def in DefDatabase<ThingDef>.AllDefsListForReading)
         {
-            ThingDef def = DefDatabase<ThingDef>.AllDefsListForReading[i];
+            if (def.race?.Humanlike != true)
+                continue;
 
-            if (def.race?.Humanlike ?? false)
-            {
-                if (!def.comps.Any(c => c is CompProperties_PersonalizedBedroom))
-                {
-                    CompProperties_PersonalizedBedroom props = new CompProperties_PersonalizedBedroom()
-                    {
-                        compClass = typeof(CompPersonalizedBedroom),
-                    };
-                    def.comps.Add(props);
-                    props.ResolveReferences(def);
-                    props.PostLoadSpecial(def);
-                    Log.Message("Added personalized bedrooms to: " + def.defName);
-                }
-            }
+            if (def.HasComp<CompPersonalizedBedroom>())
+                continue;
+
+            def.comps.Add(new CompProperties_PersonalizedBedroom());
         }
     }
 }
